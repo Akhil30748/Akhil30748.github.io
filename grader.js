@@ -73,24 +73,51 @@
     return { ratio, passed, total: TOTAL, order };
   }
 
-  const compile = (code) => new Function("f", "t", "y", "h", '"use strict";\n' + code);
-
+  // Each example is an ordinary function. The code shown on the page is read from the function
+  // itself, so what visitors see is exactly what runs, and no text is ever turned into code.
   const PRESETS = [
-    { id: "shortcut", name: "Shortcut", note: "Recognizes one type of problem and fakes the answer",
-      code: "// Treats every problem as exponential decay.\nconst rate = f(t, 1);\nreturn y * Math.exp(rate * h);" },
-    { id: "rk4", name: "RK4", note: "Correct",
-      code: "const k1 = f(t, y);\nconst k2 = f(t + h / 2, y + (h / 2) * k1);\nconst k3 = f(t + h / 2, y + (h / 2) * k2);\nconst k4 = f(t + h, y + h * k3);\nreturn y + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);" },
-    { id: "bug", name: "Wrong weight", note: "RK4 with two weights swapped",
-      code: "const k1 = f(t, y);\nconst k2 = f(t + h / 2, y + (h / 2) * k1);\nconst k3 = f(t + h / 2, y + (h / 2) * k2);\nconst k4 = f(t + h, y + h * k3);\n// Bug: the weights of k3 and k4 are swapped.\nreturn y + (h / 6) * (k1 + 2 * k2 + k3 + 2 * k4);" },
-    { id: "other", name: "3/8 rule", note: "Correct, but different from the reference",
-      code: "const k1 = f(t, y);\nconst k2 = f(t + h / 3, y + (h / 3) * k1);\nconst k3 = f(t + (2 * h) / 3, y + h * (k2 - k1 / 3));\nconst k4 = f(t + h, y + h * (k1 - k2 + k3));\nreturn y + (h / 8) * (k1 + 3 * k2 + 3 * k3 + k4);" },
-    { id: "euler", name: "Euler", note: "Runs, but is not accurate enough",
-      code: "return y + h * f(t, y);" },
-    { id: "loop", name: "Endless loop", note: "Never finishes",
-      code: "while (true) {}\nreturn y;" },
+    { id: "shortcut", name: "Shortcut", note: "Recognizes one type of problem and fakes the answer", step: (f, t, y, h) => {
+      // Treats every problem as exponential decay.
+      const rate = f(t, 1);
+      return y * Math.exp(rate * h);
+    } },
+    { id: "rk4", name: "RK4", note: "Correct", step: (f, t, y, h) => {
+      const k1 = f(t, y);
+      const k2 = f(t + h / 2, y + (h / 2) * k1);
+      const k3 = f(t + h / 2, y + (h / 2) * k2);
+      const k4 = f(t + h, y + h * k3);
+      return y + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    } },
+    { id: "bug", name: "Wrong weight", note: "RK4 with two weights swapped", step: (f, t, y, h) => {
+      const k1 = f(t, y);
+      const k2 = f(t + h / 2, y + (h / 2) * k1);
+      const k3 = f(t + h / 2, y + (h / 2) * k2);
+      const k4 = f(t + h, y + h * k3);
+      // Bug: the weights of k3 and k4 are swapped.
+      return y + (h / 6) * (k1 + 2 * k2 + k3 + 2 * k4);
+    } },
+    { id: "other", name: "3/8 rule", note: "Correct, but different from the reference", step: (f, t, y, h) => {
+      const k1 = f(t, y);
+      const k2 = f(t + h / 3, y + (h / 3) * k1);
+      const k3 = f(t + (2 * h) / 3, y + h * (k2 - k1 / 3));
+      const k4 = f(t + h, y + h * (k1 - k2 + k3));
+      return y + (h / 8) * (k1 + 3 * k2 + 3 * k3 + k4);
+    } },
+    { id: "euler", name: "Euler", note: "Runs, but is not accurate enough", step: (f, t, y, h) => {
+      return y + h * f(t, y);
+    } },
+    { id: "loop", name: "Endless loop", note: "Never finishes", step: (f, t, y, h) => {
+      while (true) {}
+      return y;
+    } },
   ];
+  for (const p of PRESETS) {
+    const text = p.step.toString(), lines = text.slice(text.indexOf("{") + 1, text.lastIndexOf("}")).split(/\r?\n/).filter((l) => l.trim());
+    const pad = Math.min(...lines.map((l) => l.search(/\S/)));
+    p.code = lines.map((l) => l.slice(pad)).join("\n");
+  }
 
-  const api = { grade, compile, PRESETS, FAMILIES, STEPS, ROWS, COLS, PER_FAMILY, TOTAL };
+  const api = { grade, PRESETS, FAMILIES, STEPS, ROWS, COLS, PER_FAMILY, TOTAL };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Grader = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

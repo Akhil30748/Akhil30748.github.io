@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case studies | Sai Akhil Boddepalli</title>
 <meta name="description" content="Open-source solvers, AI evaluation tasks and academic projects by Sai Akhil Boddepalli.">
@@ -13,27 +15,19 @@
 <meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
-<div class="top">
+<header class="top">
   <div class="wrap">
-    <a class="name" href="index.html">Sai Akhil Boddepalli</a>
-    <nav aria-label="Main">
-      <a href="index.html#grader">Grader</a>
-      <a href="index.html#projects">Solvers</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#about">About</a>
-      <a href="portfolio.html" aria-current="page">Case studies</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
+    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#5a616b" stroke-width="2.4"/><circle class="spin" cx="20" cy="20" r="16" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-dasharray="26 75"/><path d="M3 27c8 0 10-9 17-9s9-5 17-5" fill="none" stroke="#f2f3f5" stroke-width="2.4"/></svg><span>Sai Akhil Boddepalli</span></a>
+    <nav aria-label="Main"><a href="index.html#grader">Grader</a><a href="index.html#projects">Solvers</a><a href="index.html#ai">How AI works</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="portfolio.html" aria-current="page">Case studies</a><a href="index.html#contact">Contact</a><span class="glide" aria-hidden="true"></span></nav>
+    <button id="jump" type="button" hidden aria-haspopup="dialog"><span class="wide">Jump to</span><kbd>Ctrl K</kbd><span class="narrow">Menu</span></button>
   </div>
-</div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
 
 <main>
   <div class="wrap page-head">
@@ -50,7 +44,7 @@
         <p class="muted">Personal project</p>
         <p>A solver for steady and transient heat conduction on a rectangle, using a cell-centered finite-volume method. Conductivity can vary across the plate, and each side can have a fixed temperature, a heat flux or convection to a fluid.</p>
         <p>The 13 tests compare the solver with exact and manufactured solutions. The measured spatial order is 2.00 on grids from 8 × 8 to 256 × 256, and heat in and heat out agree to better than 1e-10.</p>
-        <div class="figures"><div class="view" style="background-image:url(assets/figures/heat.jpg)"><canvas data-scene="heat" role="img" aria-label="3D temperature surface of a heated steel plate"></canvas></div><img src="assets/figures/heatfv-convergence.png" alt="heatfv error against cell size" width="1200" height="800" loading="lazy"></div>
+        <div class="figures"><div class="view still-heat"><canvas data-scene="heat" role="img" aria-label="3D temperature surface of a heated steel plate"></canvas></div><img src="assets/figures/heatfv-convergence.png" alt="heatfv error against cell size" width="1200" height="800" loading="lazy"></div>
         <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
         <div class="links"><a href="https://github.com/Akhil30748/heatfv">Code</a></div>
       </article>
@@ -68,7 +62,7 @@
         <p class="muted">Personal project</p>
         <p>A solver for steady diffusion problems using linear triangular elements. It supports variable coefficients, fixed-value and flux boundaries, and any triangular mesh. Generators for rectangular and L-shaped meshes are included.</p>
         <p>The 17 tests include patch tests, manufactured solutions and symmetry checks. The measured order is 1.99 for the solution and 1.00 for its gradient. Theory predicts 2 and 1.</p>
-        <div class="figures"><div class="view" style="background-image:url(assets/figures/fem.jpg)"><canvas data-scene="fem" role="img" aria-label="3D solution surface on an L-shaped domain"></canvas></div><img src="assets/figures/fem-convergence.png" alt="fem-poisson error against mesh size" width="1200" height="800" loading="lazy"></div>
+        <div class="figures"><div class="view still-fem"><canvas data-scene="fem" role="img" aria-label="3D solution surface on an L-shaped domain"></canvas></div><img src="assets/figures/fem-convergence.png" alt="fem-poisson error against mesh size" width="1200" height="800" loading="lazy"></div>
         <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
         <div class="links"><a href="https://github.com/Akhil30748/fem-poisson">Code</a></div>
       </article>
@@ -77,7 +71,7 @@
         <p class="muted">Personal project</p>
         <p>A browser simulation of the two-dimensional wave equation. It has five scenes, including single and double slits and a lens, and tools for adding ripples and drawing walls.</p>
         <p>The simulation code is separate from the interface and has 10 tests. Without damping, energy is conserved to 1e-10 over 3,000 steps. The scheme is stable at a Courant number of 0.70 and unstable at 0.72, on either side of the theoretical limit of 0.707.</p>
-        <div class="figures one"><div class="view" style="background-image:url(assets/figures/wave.jpg)"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and interfering"></canvas></div></div>
+        <div class="figures one"><div class="view still-wave"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and interfering"></canvas></div></div>
         <p class="tools">Tools: JavaScript, HTML canvas, Node.js</p>
         <div class="links"><a href="https://akhil30748.github.io/wave-lab/">Demo</a><a href="https://github.com/Akhil30748/wave-lab">Code</a></div>
       </article>
@@ -123,7 +117,7 @@
         <h3>Peer Review System</h3>
         <p class="muted">Academic project</p>
         <p>A web application where students submit project work and give each other structured feedback. I built the REST APIs, database, dashboards, input validation and user access handling.</p>
-        <div class="figures one"><div class="view" data-fallback><canvas data-scene="stack" role="img" aria-label="3D model of a web application: interface, API and database"></canvas></div></div>
+        <div class="figures one"><div class="view" data-fallback><canvas data-scene="web" role="img" aria-label="3D view of a request going from the browser to the API and database and back"></canvas></div></div>
         <p class="tools">Tools: Java, Spring Boot, React, MySQL</p>
       </article>
       <article class="case" id="grocery">
@@ -140,7 +134,8 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js"></script>
-<script type="module" src="scenes.js"></script>
+<script src="sim.js?v=7"></script>
+<script src="nav.js?v=7"></script>
+<script type="module" src="scenes.js?v=7"></script>
 </body>
 </html>

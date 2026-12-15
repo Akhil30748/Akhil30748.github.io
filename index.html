@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sai Akhil Boddepalli | Python developer, AI evaluation and scientific computing</title>
 <meta name="description" content="Python developer who builds benchmarks and automated graders for AI models. Based in Hyderabad, India. Available for remote roles and contract work.">
@@ -13,34 +15,27 @@
 <meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="intro.js?v=7"></script>
 </head>
 <body>
 
-<div class="top">
+<header class="top">
   <div class="wrap">
-    <a class="name" href="index.html">Sai Akhil Boddepalli</a>
-    <nav aria-label="Main">
-      <a href="#grader">Grader</a>
-      <a href="#projects">Solvers</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="portfolio.html">Case studies</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#5a616b" stroke-width="2.4"/><circle class="spin" cx="20" cy="20" r="16" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-dasharray="26 75"/><path d="M3 27c8 0 10-9 17-9s9-5 17-5" fill="none" stroke="#f2f3f5" stroke-width="2.4"/></svg><span>Sai Akhil Boddepalli</span></a>
+    <nav aria-label="Main"><a href="#grader">Grader</a><a href="#projects">Solvers</a><a href="#ai">How AI works</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="portfolio.html">Case studies</a><a href="#contact">Contact</a><span class="glide" aria-hidden="true"></span></nav>
+    <button id="jump" type="button" hidden aria-haspopup="dialog"><span class="wide">Jump to</span><kbd>Ctrl K</kbd><span class="narrow">Menu</span></button>
   </div>
-</div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
 
 <main>
   <section class="hero" aria-label="Introduction">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <h1>Sai Akhil<br>Boddepalli</h1>
+        <h1><span class="ln"><span>Sai Akhil</span></span> <span class="ln"><span>Boddepalli</span></span></h1>
         <p class="role">Python developer. I build benchmarks and automated graders that test AI models.</p>
         <a class="button" href="assets/Sai_Akhil_Boddepalli_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M5 2.5h9.5L19 7v14.5H5zM14 3v4.5h4.5M8.5 12.5h7M8.5 16.5h7"/></svg>Resume</a>
       </div>
@@ -59,14 +54,14 @@
           <pre tabindex="0" aria-label="Submitted code"><code></code></pre>
           <div role="status"></div>
         </div>
-        <div class="view"><canvas id="lab-canvas" role="img" aria-label="3D chart of the 960 test results"></canvas></div>
+        <div class="view"><canvas id="lab-canvas" role="img" aria-label="3D view of the 960 test results as threads of light passing through or missing a ring"></canvas></div>
       </div>
       <noscript><p>The grader needs JavaScript.</p></noscript>
       <dl class="rules">
-        <div><dt>One block, one test</dt><dd>Columns are 40 problems in five families. Rows are 24 step sizes.</dd></div>
-        <div><dt>Height is error</dt><dd>The scale is logarithmic. A block that rises through the white frame is over the tolerance and turns orange.</dd></div>
-        <div><dt>Fair to other methods</dt><dd>The tolerance is five times the error of a reference solver, so a different correct method passes too.</dd></div>
-        <div><dt>Safe against bad code</dt><dd>Each submission runs apart from the page and is stopped after two seconds if it does not finish.</dd></div>
+        <div><dt><canvas data-model="tests" aria-hidden="true"></canvas>One thread, one test</dt><dd>960 threads: 40 problems in five families, each at 24 step sizes.</dd></div>
+        <div><dt><canvas data-model="ring" aria-hidden="true"></canvas>The ring is the tolerance</dt><dd>A thread that flies through it passed. One that misses turns orange, and bends further away the larger its error.</dd></div>
+        <div><dt><canvas data-model="fair" aria-hidden="true"></canvas>Fair to other methods</dt><dd>The tolerance is five times the error of a reference solver, so a different correct method passes too.</dd></div>
+        <div><dt><canvas data-model="sandbox" aria-hidden="true"></canvas>Safe against bad code</dt><dd>Each submission runs apart from the page and is stopped after two seconds if it does not finish.</dd></div>
       </dl>
     </div>
   </section>
@@ -74,9 +69,9 @@
   <section class="section" id="projects">
     <div class="wrap">
       <h2>Open-source solvers</h2>
-      <p class="lead">Each view below is drawn from the solver's own output. Drag to turn it.</p>
+      <p class="lead">Each view shows the method at work, on real numbers. Drag to turn it.</p>
       <article class="work">
-        <div class="view" style="background-image:url(assets/figures/wave.jpg)"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and interfering"></canvas></div>
+        <div class="view still-wave"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and building an interference pattern on a screen"></canvas></div>
         <div>
           <h3>wave-lab</h3>
           <p>Wave equation simulator that runs in the browser. Add ripples, draw walls and change the wavelength while it runs.</p>
@@ -85,7 +80,7 @@
         </div>
       </article>
       <article class="work">
-        <div class="view" style="background-image:url(assets/figures/heat.jpg)"><canvas data-scene="heat" role="img" aria-label="3D temperature surface of a heated steel plate"></canvas></div>
+        <div class="view still-heat"><canvas data-scene="heat" role="img" aria-label="3D view of heat flowing from a source to the cooled edge of a steel plate"></canvas></div>
         <div>
           <h3>heatfv</h3>
           <p>Finite-volume solver for steady and transient heat conduction, with layered materials and fixed-temperature, flux and convection boundaries.</p>
@@ -94,7 +89,7 @@
         </div>
       </article>
       <article class="work">
-        <div class="view" style="background-image:url(assets/figures/lorenz.jpg)"><canvas data-scene="lorenz" role="img" aria-label="3D path of the Lorenz system"></canvas></div>
+        <div class="view still-lorenz"><canvas data-scene="lorenz" role="img" aria-label="3D view of many Lorenz paths that start together and separate"></canvas></div>
         <div>
           <h3>odekit</h3>
           <p>Three solvers for differential equations in NumPy: RK4, adaptive Dormand–Prince and an implicit method for stiff problems. Shown here on the Lorenz system.</p>
@@ -103,7 +98,7 @@
         </div>
       </article>
       <article class="work">
-        <div class="view" style="background-image:url(assets/figures/fem.jpg)"><canvas data-scene="fem" role="img" aria-label="3D solution surface on an L-shaped domain"></canvas></div>
+        <div class="view still-fem"><canvas data-scene="fem" role="img" aria-label="3D view of an L-shaped domain being cut into triangles and solved"></canvas></div>
         <div>
           <h3>fem-poisson</h3>
           <p>Finite-element solver for diffusion problems on triangular meshes, including domains that are not rectangles.</p>
@@ -111,6 +106,40 @@
           <div class="links"><a href="https://github.com/Akhil30748/fem-poisson">Code</a><a href="portfolio.html#fem">Case study</a></div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="wrap">
+      <h2>How AI works</h2>
+      <p class="lead">Nine ideas behind modern AI, from a single network to agents. Each one runs live in front of you, on a small scale.</p>
+      <div class="lesson">
+        <div class="topics" role="tablist" aria-label="AI topics" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-network" aria-controls="panel-network" aria-selected="true" data-topic="network" data-name="Neural network"><i>1</i><b>Neural network</b><span>Learns from its mistakes</span></button>
+          <button type="button" role="tab" id="tab-tokens" aria-controls="panel-tokens" aria-selected="false" data-topic="tokens" data-name="Tokenization"><i>2</i><b>Tokenization</b><span>Text into numbered pieces</span></button>
+          <button type="button" role="tab" id="tab-embeddings" aria-controls="panel-embeddings" aria-selected="false" data-topic="embeddings" data-name="Embeddings"><i>3</i><b>Embeddings</b><span>Words placed by meaning</span></button>
+          <button type="button" role="tab" id="tab-attention" aria-controls="panel-attention" aria-selected="false" data-topic="attention" data-name="Attention"><i>4</i><b>Attention</b><span>Which words matter</span></button>
+          <button type="button" role="tab" id="tab-nextword" aria-controls="panel-nextword" aria-selected="false" data-topic="nextword" data-name="Language model"><i>5</i><b>Language model</b><span>Predicts the next word</span></button>
+          <button type="button" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="false" data-topic="steps" data-name="Chain of thought"><i>6</i><b>Chain of thought</b><span>One step at a time</span></button>
+          <button type="button" role="tab" id="tab-tuning" aria-controls="panel-tuning" aria-selected="false" data-topic="tuning" data-name="Fine-tuning"><i>7</i><b>Fine-tuning</b><span>Adapts a trained model</span></button>
+          <button type="button" role="tab" id="tab-retrieval" aria-controls="panel-retrieval" aria-selected="false" data-topic="retrieval" data-name="Retrieval (RAG)"><i>8</i><b>Retrieval (RAG)</b><span>Looks up facts first</span></button>
+          <button type="button" role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="false" data-topic="agent" data-name="AI agents"><i>9</i><b>AI agents</b><span>Tools in a loop</span></button>
+        </div>
+        <div class="show">
+          <div class="stage"><canvas id="ai-canvas" role="img" aria-label="3D animation of the selected topic"></canvas><p class="readout" aria-hidden="true"></p></div>
+          <div class="texts">
+            <div role="tabpanel" id="panel-network" aria-labelledby="tab-network"><h3>Neural network</h3><p class="say">A network is layers of simple units. Each one adds up its inputs and passes on a number.</p><p>Two spirals are wound into each other, so no straight line can separate them. At every step the network measures its mistakes and changes its weights a little. The surface is its answer at each point. Watch it bend until the orange points sit high and the silver ones low.</p></div>
+            <div role="tabpanel" id="panel-tokens" aria-labelledby="tab-tokens"><h3>Tokenization</h3><p class="say">A language model reads numbers, so text is first cut into pieces called tokens.</p><p>This tokenizer learned from word counts. It joins the two neighbors that appear together most often, then repeats. Each step leaves its row behind, so you can see letters grow into word parts. At the end every token gets its number.</p></div>
+            <div role="tabpanel" id="panel-embeddings" aria-labelledby="tab-embeddings"><h3>Embeddings</h3><p class="say">Each word becomes a point in space. Words used in similar ways land close together.</p><p>Nobody told it what an animal or a vehicle is. It counted which words share the same sentences, kept the three strongest directions, and the groups formed by themselves. The orange line connects a word to its closest match. Overlapping words are moved slightly apart so you can read them.</p></div>
+            <div role="tabpanel" id="panel-attention" aria-labelledby="tab-attention"><h3>Attention</h3><p class="say">To understand one word, the model looks at all the others and weighs them.</p><p>Here "it" could mean the cat or the toy. Each word asks a question, every word offers an answer, and the best matches get the thickest arcs. The weights always add up to 100%. The vectors behind this small example were set by hand.</p></div>
+            <div role="tabpanel" id="panel-nextword" aria-labelledby="tab-nextword"><h3>Language model</h3><p class="say">A language model gives every possible next word a chance, picks one, and starts again.</p><p>This tiny one counts which words follow the last two in a short text. The columns are the chances. One word is drawn, joins the sentence, and becomes part of the next question. Large models do the same job with far better predictions.</p></div>
+            <div role="tabpanel" id="panel-steps" aria-labelledby="tab-steps"><h3>Chain of thought</h3><p class="say">Hard questions get easier when they are split into steps that can be checked.</p><p>The field has one dot for every unit of the answer. The multiplication is split into a round part and a small part. Each is counted, then the two are added. Writing out steps like this often helps AI models too, and it shows where an answer went wrong.</p></div>
+            <div role="tabpanel" id="panel-tuning" aria-labelledby="tab-tuning"><h3>Fine-tuning</h3><p class="say">A model that already knows something related needs far fewer examples.</p><p>Both curves see the same nine examples for the same number of rounds. The orange one starts from earlier training, the silver one from zero. The short lines show the errors that are left, and the orange curve gets close first.</p></div>
+            <div role="tabpanel" id="panel-retrieval" aria-labelledby="tab-retrieval"><h3>Retrieval (RAG)</h3><p class="say">The system searches documents first, then answers from what it found.</p><p>The question sits in the middle. Each document moves toward it by how well its words match. The closest one is passed on, and the answer comes from its text. That ties the answer to a source you can check.</p></div>
+            <div role="tabpanel" id="panel-agent" aria-labelledby="tab-agent"><h3>AI agents</h3><p class="say">An agent decides what to do, uses a tool, reads the result and decides again.</p><p>The goal is to report an average temperature. The agent searches for the numbers, runs code to calculate, then calls an API to send the report. The tools here are simulated. Testing whether an agent really reaches its goal is what I do at Turing and Mercor.</p></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -154,9 +183,9 @@
     <div class="wrap">
       <h2>Services</h2>
       <div class="offers">
-        <div><canvas data-model="cubes" aria-hidden="true"></canvas><h3>AI evaluation</h3><p>Benchmark tasks, automated graders, and trials of AI models and coding agents.</p></div>
-        <div><canvas data-model="plate" aria-hidden="true"></canvas><h3>Scientific Python</h3><p>Numerical solvers, simulation, curve fitting, data processing and test suites.</p></div>
-        <div><canvas data-model="stack" aria-hidden="true"></canvas><h3>Web development</h3><p>REST APIs with Java and Spring Boot, React interfaces and MySQL databases.</p></div>
+        <div><canvas data-model="network" aria-hidden="true"></canvas><h3>AI evaluation</h3><p>Benchmark tasks, automated graders, and trials of AI models and coding agents.</p></div>
+        <div><canvas data-model="fit" aria-hidden="true"></canvas><h3>Scientific Python</h3><p>Numerical solvers, simulation, curve fitting, data processing and test suites.</p></div>
+        <div><canvas data-model="web" aria-hidden="true"></canvas><h3>Web development</h3><p>REST APIs with Java and Spring Boot, React interfaces and MySQL databases.</p></div>
       </div>
     </div>
   </section>
@@ -164,7 +193,7 @@
   <section class="section" id="skills">
     <div class="wrap">
       <h2>Skills, by where I use them</h2>
-      <p class="lead">Cubes are projects and spheres are skills. A line means the project uses that skill. Point at one or tap it to follow its links.</p>
+      <p class="lead">Diamonds are projects and spheres are skills. A line means the project uses that skill. Point at one or tap it to follow its links.</p>
       <div class="graph" data-fallback>
         <div class="stage"><canvas id="skill-graph" aria-hidden="true"></canvas></div>
         <p id="skill-caption" class="caption"></p>
@@ -184,17 +213,33 @@
         <h2>About</h2>
         <p>I write benchmark tasks and automated graders that Turing and Mercor use to evaluate AI models. I also develop open-source numerical solvers in Python.</p>
         <p>I live in Hyderabad, India, and I am available for remote roles and contract work.</p>
-        <dl>
-          <div><dt>Education</dt><dd>B.Tech, Computer Science and Engineering, KL University, 2026. CGPA 8.32/10</dd></div>
-          <div><dt>Certifications</dt><dd>Salesforce Certified AI Associate; Multicloud Network Certification; Wipro Talent Test, Java Full Stack; Core Python Course, DreamIndia Technologies</dd></div>
-          <div><dt>Awards</dt><dd>First Prize, Best Lyricist, Antara inter-university competition; Merit Certificate, HackVega Hackathon</dd></div>
-        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap">
+      <h2>Education and credentials</h2>
+      <div class="degree">
+        <div class="stage" data-fallback><canvas id="credential-canvas" role="img" aria-label="3D gauge showing a CGPA of 8.32 out of 10, with certificates and awards in orbit"></canvas><p class="readout" aria-hidden="true"></p></div>
+        <div>
+          <h3>B.Tech, Computer Science and Engineering</h3>
+          <p class="muted">KL University, 2026. CGPA 8.32/10</p>
+          <ul class="cards">
+            <li data-credential="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M7 7h10v10H7zM10 10h4v4h-4z"/></svg><span>Certificate</span><b>Salesforce Certified AI Associate</b></li>
+            <li data-credential="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M5 5h4v4H5zM15 5h4v4h-4zM10 15h4v4h-4zM9 7h6M7 9l4 6M17 9l-4 6"/></svg><span>Certificate</span><b>Multicloud Network Certification</b></li>
+            <li data-credential="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M4 6l8-3.5L20 6l-8 3.5zM4 12l8 3.5 8-3.5M4 17.5L12 21l8-3.5"/></svg><span>Certificate</span><b>Wipro Talent Test: Java Full Stack</b></li>
+            <li data-credential="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Certificate</span><b>Core Python Course, DreamIndia Technologies</b></li>
+            <li data-credential="4" class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Award</span><b>First Prize, Best Lyricist: Antara inter-university competition</b></li>
+            <li data-credential="5" class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v4M8 21h8"/></svg><span>Award</span><b>Merit Certificate, HackVega Hackathon</b></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section contact" id="contact">
-    <div class="band sign-off" data-fallback><canvas id="signature" role="img" aria-label="Sai Akhil, spelled in 3D blocks with waves moving through them"></canvas></div>
+    <div class="band sign-off" data-fallback><canvas id="signature" role="img" aria-label="Sai Akhil, built up as a Fourier series, from circles at the back to sharp letters at the front"></canvas></div>
     <div class="wrap">
       <h2>Contact</h2>
       <div class="reach">
@@ -210,8 +255,10 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js"></script>
-<script src="sim.js"></script>
-<script type="module" src="scenes.js"></script>
+<script src="grader.js?v=7"></script>
+<script src="ai-core.js?v=7"></script>
+<script src="sim.js?v=7"></script>
+<script src="nav.js?v=7"></script>
+<script type="module" src="scenes.js?v=7"></script>
 </body>
 </html>
