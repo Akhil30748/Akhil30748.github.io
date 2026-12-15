@@ -4,62 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case studies | Sai Akhil Boddepalli</title>
-<meta name="description" content="Case studies by Sai Akhil Boddepalli: scientific computing solvers, AI evaluation work for Turing and Mercor, and full-stack applications.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Open-source solvers, AI evaluation tasks and academic projects by Sai Akhil Boddepalli.">
+<link rel="canonical" href="https://akhil30748.github.io/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akhil30748.github.io/portfolio.html">
+<meta property="og:title" content="Case studies | Sai Akhil Boddepalli">
+<meta property="og:description" content="Open-source solvers, AI evaluation tasks and academic projects by Sai Akhil Boddepalli.">
 <meta property="og:image" content="https://akhil30748.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav class="nav">
+<div class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><i>SA</i> Sai Akhil</a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
-    <ul id="menu">
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#services">Services</a></li>
-      <li><a href="index.html#experience">Experience</a></li>
-      <li><a href="index.html#skills">Skills</a></li>
-      <li><a class="active" aria-current="page" href="portfolio.html">Case studies</a></li>
-      <li><a class="btn primary small" href="index.html#contact">Contact</a></li>
-    </ul>
+    <a class="name" href="index.html">Sai Akhil Boddepalli</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html" aria-current="page">Case studies</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
   </div>
-</nav>
-
-<header class="page-head">
-  <div class="wrap">
-        <h1>Case studies</h1>
-    <p>Nine projects: the problem, what I built and the result. Open-source projects link to their code. Client work is confidential, so those entries describe the engineering without naming tasks or methods.</p>
-    <div class="filters" id="filters"></div>
-  </div>
-</header>
+</div>
 
 <main class="wrap">
-  <div class="cases" id="cases"></div>
+  <div class="page-head">
+    <h1>Case studies</h1>
+    <p>Client work is confidential, so those entries describe my role without identifying the tasks.</p>
+  </div>
+
+  <section class="section" id="open-source">
+    <h2>Open source</h2>
+    <div class="stack">
+      <article class="case" id="heatfv">
+        <h3>heatfv: heat conduction solver</h3>
+        <p class="muted">Personal project</p>
+        <p>A solver for steady and transient heat conduction on a rectangle, using a cell-centered finite-volume method. Conductivity can vary across the plate, and each side can have a fixed temperature, a heat flux or convection to a fluid.</p>
+        <p>The 13 tests compare the solver with exact and manufactured solutions. The measured spatial order is 2.00 on grids from 8 × 8 to 256 × 256, and heat in and heat out agree to better than 1e-10.</p>
+        <div class="figures"><img src="assets/figures/heatfv-plate.png" alt="Temperature and heat flow in a heated plate" width="1040" height="546" loading="lazy"><img src="assets/figures/heatfv-convergence.png" alt="heatfv error against cell size" width="650" height="520" loading="lazy"></div>
+        <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
+        <div class="links"><a href="https://github.com/Akhil30748/heatfv">Code</a></div>
+      </article>
+      <article class="case" id="odekit">
+        <h3>odekit: differential equation solvers</h3>
+        <p class="muted">Personal project</p>
+        <p>Three solvers for initial value problems: RK4 with a fixed step, Dormand–Prince with an adaptive step, and an implicit method for stiff problems, where explicit methods need very small steps.</p>
+        <p>The 22 tests compare results with exact solutions, the matrix exponential and SciPy. The measured order is 4.02 for RK4 and 2.01 for the implicit method. On the stiff test problem, the implicit method has an error of 4e-6 at a step size where RK4 diverges.</p>
+        <div class="figures"><img src="assets/figures/odekit-convergence.png" alt="odekit error against step size" width="840" height="588" loading="lazy"><img src="assets/figures/odekit-stiff.png" alt="Implicit and explicit methods on a stiff problem" width="840" height="588" loading="lazy"></div>
+        <p class="tools">Tools: Python, NumPy, SciPy (for tests), pytest</p>
+        <div class="links"><a href="https://github.com/Akhil30748/odekit">Code</a></div>
+      </article>
+      <article class="case" id="fem">
+        <h3>fem-poisson: finite-element solver</h3>
+        <p class="muted">Personal project</p>
+        <p>A solver for steady diffusion problems using linear triangular elements. It supports variable coefficients, fixed-value and flux boundaries, and any triangular mesh. Generators for rectangular and L-shaped meshes are included.</p>
+        <p>The 17 tests include patch tests, manufactured solutions and symmetry checks. The measured order is 1.99 for the solution and 1.00 for its gradient. Theory predicts 2 and 1.</p>
+        <div class="figures"><img src="assets/figures/fem-l-shape.png" alt="Solution on an L-shaped domain" width="784" height="644" loading="lazy"><img src="assets/figures/fem-convergence.png" alt="fem-poisson error against mesh size" width="840" height="588" loading="lazy"></div>
+        <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
+        <div class="links"><a href="https://github.com/Akhil30748/fem-poisson">Code</a></div>
+      </article>
+      <article class="case" id="wavelab">
+        <h3>wave-lab: wave simulator</h3>
+        <p class="muted">Personal project</p>
+        <p>A browser simulation of the two-dimensional wave equation. It has five scenes, including single and double slits and a lens, and tools for adding ripples and drawing walls.</p>
+        <p>The simulation code is separate from the interface and has 10 tests. Without damping, energy is conserved to 1e-10 over 3,000 steps. The scheme is stable at a Courant number of 0.70 and unstable at 0.72, on either side of the theoretical limit of 0.707.</p>
+        <div class="figures"><img src="assets/figures/wave-lab.png" alt="Waves passing through two slits" width="1200" height="720" loading="lazy"></div>
+        <p class="tools">Tools: JavaScript, HTML canvas, Node.js</p>
+        <div class="links"><a href="https://akhil30748.github.io/wave-lab/">Demo</a><a href="https://github.com/Akhil30748/wave-lab">Code</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="ai-evaluation">
+    <h2>AI evaluation</h2>
+    <div class="stack">
+      <article class="case" id="turing">
+        <h3>Engineering tasks for AI agents</h3>
+        <p class="muted">Turing, Terminal-Bench-Science. Five tasks</p>
+        <p>Each task gives an AI agent realistic engineering data and asks for specific results. The data comes from a physical model, so the correct answer is known but hidden from the agent.</p>
+        <p>For each task I write the data generator, instructions, reference solution and grader. I set the tolerances with an independent solver and more than 20 deliberately wrong submissions. In validation, both AI models tested scored 0 on one of the tasks, which also passed every automated review check.</p>
+        <p class="tools">Tools: Python, NumPy, SciPy, pytest, Docker</p>
+      </article>
+      <article class="case" id="science">
+        <h3>Scientific computing tasks</h3>
+        <p class="muted">Mercor. Four tasks</p>
+        <p>Tasks covering numerical methods, heat transfer, environmental physics and sensor data, each with a reference solution and an automated grader.</p>
+        <p>One task passed all 34 automated checks. I redesigned the grader of another after review, so that each run starts clean and earlier runs cannot affect the score.</p>
+        <p class="tools">Tools: Python, NumPy, SciPy, pandas, Docker</p>
+      </article>
+      <article class="case" id="longhorizon">
+        <h3>Long-running coding tasks</h3>
+        <p class="muted">Mercor. Nine tasks</p>
+        <p>Each task asks an AI agent to rebuild an existing scientific program in standard Python, with output that matches the original exactly.</p>
+        <p>I built the hidden test cases and the grading environments, then ran three-hour agent trials. Only tasks where agents scored below 0.5 were kept. In testing, the graders handled 13 injected faults and 6 invalid submissions correctly.</p>
+        <p class="tools">Tools: Python, C and C++ builds, Docker, Linux</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="academic">
+    <h2>Academic</h2>
+    <div class="stack">
+      <article class="case" id="peer">
+        <h3>Peer Review System</h3>
+        <p class="muted">Academic project</p>
+        <p>A web application where students submit project work and give each other structured feedback. I built the REST APIs, database, dashboards, input validation and user access handling.</p>
+        <p class="tools">Tools: Java, Spring Boot, React, MySQL</p>
+      </article>
+      <article class="case" id="grocery">
+        <h3>Grocery Application System</h3>
+        <p class="muted">Academic project</p>
+        <p>An application for managing products, stock and billing in a small store. It saves data in MySQL and writes invoices to files.</p>
+        <p class="tools">Tools: Python, MySQL</p>
+      </article>
+    </div>
+  </section>
 </main>
 
-<section id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="contact">
-      <h2>Want to know more about one of these?</h2>
-      <p>I can walk you through the methods, testing and trade-offs, within client confidentiality.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:akhilworking98@gmail.com">Email me</a>
-        <a class="btn" href="https://github.com/Akhil30748" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="assets/Sai_Akhil_Boddepalli_Resume.pdf" download>Download resume</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap"><span>© 2026 Sai Akhil Boddepalli</span><a href="index.html">Back to home</a></div>
+  <div class="wrap">© 2026 Sai Akhil Boddepalli</div>
 </footer>
-
-<script src="main.js"></script>
-<script src="portfolio.js"></script>
 </body>
 </html>
