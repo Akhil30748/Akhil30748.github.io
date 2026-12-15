@@ -10,12 +10,12 @@
 <meta property="og:url" content="https://akhil30748.github.io/portfolio.html">
 <meta property="og:title" content="Case studies | Sai Akhil Boddepalli">
 <meta property="og:description" content="Open-source solvers, AI evaluation tasks and academic projects by Sai Akhil Boddepalli.">
-<meta property="og:image" content="https://akhil30748.github.io/assets/social-card.png">
+<meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,30 +24,33 @@
   <div class="wrap">
     <a class="name" href="index.html">Sai Akhil Boddepalli</a>
     <nav aria-label="Main">
-      <a href="index.html#projects">Projects</a>
+      <a href="index.html#grader">Grader</a>
+      <a href="index.html#projects">Solvers</a>
       <a href="index.html#experience">Experience</a>
-      <a href="index.html#services">Services</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#about">About</a>
       <a href="portfolio.html" aria-current="page">Case studies</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </div>
 </div>
 
-<main class="wrap">
-  <div class="page-head">
+<main>
+  <div class="wrap page-head">
     <h1>Case studies</h1>
     <p>Client work is confidential, so those entries describe my role without identifying the tasks.</p>
   </div>
 
   <section class="section" id="open-source">
+    <div class="wrap split">
     <h2>Open source</h2>
-    <div class="stack">
+    <div>
       <article class="case" id="heatfv">
         <h3>heatfv: heat conduction solver</h3>
         <p class="muted">Personal project</p>
         <p>A solver for steady and transient heat conduction on a rectangle, using a cell-centered finite-volume method. Conductivity can vary across the plate, and each side can have a fixed temperature, a heat flux or convection to a fluid.</p>
         <p>The 13 tests compare the solver with exact and manufactured solutions. The measured spatial order is 2.00 on grids from 8 × 8 to 256 × 256, and heat in and heat out agree to better than 1e-10.</p>
-        <div class="figures"><img src="assets/figures/heatfv-plate.png" alt="Temperature and heat flow in a heated plate" width="1040" height="546" loading="lazy"><img src="assets/figures/heatfv-convergence.png" alt="heatfv error against cell size" width="650" height="520" loading="lazy"></div>
+        <div class="figures"><div class="view" style="background-image:url(assets/figures/heat.jpg)"><canvas data-scene="heat" role="img" aria-label="3D temperature surface of a heated steel plate"></canvas></div><img src="assets/figures/heatfv-convergence.png" alt="heatfv error against cell size" width="1200" height="800" loading="lazy"></div>
         <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
         <div class="links"><a href="https://github.com/Akhil30748/heatfv">Code</a></div>
       </article>
@@ -56,7 +59,7 @@
         <p class="muted">Personal project</p>
         <p>Three solvers for initial value problems: RK4 with a fixed step, Dormand–Prince with an adaptive step, and an implicit method for stiff problems, where explicit methods need very small steps.</p>
         <p>The 22 tests compare results with exact solutions, the matrix exponential and SciPy. The measured order is 4.02 for RK4 and 2.01 for the implicit method. On the stiff test problem, the implicit method has an error of 4e-6 at a step size where RK4 diverges.</p>
-        <div class="figures"><img src="assets/figures/odekit-convergence.png" alt="odekit error against step size" width="840" height="588" loading="lazy"><img src="assets/figures/odekit-stiff.png" alt="Implicit and explicit methods on a stiff problem" width="840" height="588" loading="lazy"></div>
+        <div class="figures"><img src="assets/figures/odekit-convergence.png" alt="odekit error against step size" width="1200" height="800" loading="lazy"><img src="assets/figures/odekit-stiff.png" alt="Implicit and explicit methods on a stiff problem" width="1200" height="800" loading="lazy"></div>
         <p class="tools">Tools: Python, NumPy, SciPy (for tests), pytest</p>
         <div class="links"><a href="https://github.com/Akhil30748/odekit">Code</a></div>
       </article>
@@ -65,7 +68,7 @@
         <p class="muted">Personal project</p>
         <p>A solver for steady diffusion problems using linear triangular elements. It supports variable coefficients, fixed-value and flux boundaries, and any triangular mesh. Generators for rectangular and L-shaped meshes are included.</p>
         <p>The 17 tests include patch tests, manufactured solutions and symmetry checks. The measured order is 1.99 for the solution and 1.00 for its gradient. Theory predicts 2 and 1.</p>
-        <div class="figures"><img src="assets/figures/fem-l-shape.png" alt="Solution on an L-shaped domain" width="784" height="644" loading="lazy"><img src="assets/figures/fem-convergence.png" alt="fem-poisson error against mesh size" width="840" height="588" loading="lazy"></div>
+        <div class="figures"><div class="view" style="background-image:url(assets/figures/fem.jpg)"><canvas data-scene="fem" role="img" aria-label="3D solution surface on an L-shaped domain"></canvas></div><img src="assets/figures/fem-convergence.png" alt="fem-poisson error against mesh size" width="1200" height="800" loading="lazy"></div>
         <p class="tools">Tools: Python, NumPy, SciPy, pytest</p>
         <div class="links"><a href="https://github.com/Akhil30748/fem-poisson">Code</a></div>
       </article>
@@ -74,16 +77,19 @@
         <p class="muted">Personal project</p>
         <p>A browser simulation of the two-dimensional wave equation. It has five scenes, including single and double slits and a lens, and tools for adding ripples and drawing walls.</p>
         <p>The simulation code is separate from the interface and has 10 tests. Without damping, energy is conserved to 1e-10 over 3,000 steps. The scheme is stable at a Courant number of 0.70 and unstable at 0.72, on either side of the theoretical limit of 0.707.</p>
-        <div class="figures"><img src="assets/figures/wave-lab.png" alt="Waves passing through two slits" width="1200" height="720" loading="lazy"></div>
+        <div class="figures one"><div class="view" style="background-image:url(assets/figures/wave.jpg)"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and interfering"></canvas></div></div>
         <p class="tools">Tools: JavaScript, HTML canvas, Node.js</p>
         <div class="links"><a href="https://akhil30748.github.io/wave-lab/">Demo</a><a href="https://github.com/Akhil30748/wave-lab">Code</a></div>
       </article>
     </div>
+    </div>
   </section>
 
   <section class="section" id="ai-evaluation">
+    <div class="wrap split">
     <h2>AI evaluation</h2>
-    <div class="stack">
+    <div>
+      <div class="view wide" data-fallback><canvas id="pipeline" data-role="mercor" role="img" aria-label="3D diagram of how an AI model is tested: training data, task, agent, grader, result"></canvas></div>
       <article class="case" id="turing">
         <h3>Engineering tasks for AI agents</h3>
         <p class="muted">Turing, Terminal-Bench-Science. Five tasks</p>
@@ -106,15 +112,18 @@
         <p class="tools">Tools: Python, C and C++ builds, Docker, Linux</p>
       </article>
     </div>
+    </div>
   </section>
 
   <section class="section" id="academic">
+    <div class="wrap split">
     <h2>Academic</h2>
-    <div class="stack">
+    <div>
       <article class="case" id="peer">
         <h3>Peer Review System</h3>
         <p class="muted">Academic project</p>
         <p>A web application where students submit project work and give each other structured feedback. I built the REST APIs, database, dashboards, input validation and user access handling.</p>
+        <div class="figures one"><div class="view" data-fallback><canvas data-scene="stack" role="img" aria-label="3D model of a web application: interface, API and database"></canvas></div></div>
         <p class="tools">Tools: Java, Spring Boot, React, MySQL</p>
       </article>
       <article class="case" id="grocery">
@@ -124,11 +133,14 @@
         <p class="tools">Tools: Python, MySQL</p>
       </article>
     </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sai Akhil Boddepalli</div>
+  <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
+<script src="sim.js"></script>
+<script type="module" src="scenes.js"></script>
 </body>
 </html>

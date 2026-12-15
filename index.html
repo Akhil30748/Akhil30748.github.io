@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sai Akhil Boddepalli | Python developer, AI evaluation and scientific computing</title>
-<meta name="description" content="Python developer working on AI evaluation and scientific computing. Based in Hyderabad, India. Available for remote roles and contract work.">
+<meta name="description" content="Python developer who builds benchmarks and automated graders for AI models. Based in Hyderabad, India. Available for remote roles and contract work.">
 <link rel="canonical" href="https://akhil30748.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akhil30748.github.io/">
 <meta property="og:title" content="Sai Akhil Boddepalli | Python developer, AI evaluation and scientific computing">
-<meta property="og:description" content="Python developer working on AI evaluation and scientific computing. Based in Hyderabad, India. Available for remote roles and contract work.">
-<meta property="og:image" content="https://akhil30748.github.io/assets/social-card.png">
+<meta property="og:description" content="Python developer who builds benchmarks and automated graders for AI models. Based in Hyderabad, India. Available for remote roles and contract work.">
+<meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,87 +24,104 @@
   <div class="wrap">
     <a class="name" href="index.html">Sai Akhil Boddepalli</a>
     <nav aria-label="Main">
-      <a href="#projects">Projects</a>
+      <a href="#grader">Grader</a>
+      <a href="#projects">Solvers</a>
       <a href="#experience">Experience</a>
-      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
       <a href="portfolio.html">Case studies</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </div>
 
-<main class="wrap">
-  <div class="intro">
-    <div>
-      <h1>Sai Akhil Boddepalli</h1>
-      <p class="role">Python developer, AI evaluation and scientific computing</p>
-      <p>I write benchmark tasks and automated graders that Turing and Mercor use to evaluate AI models. I also develop open-source numerical solvers in Python.</p>
-      <p>I have a B.Tech in Computer Science from KL University and live in Hyderabad, India. I am available for remote roles and contract work.</p>
-      <div class="links">
-        <a href="mailto:akhilworking98@gmail.com">akhilworking98@gmail.com</a>
-        <a href="assets/Sai_Akhil_Boddepalli_Resume.pdf">Resume (PDF)</a>
-        <a href="https://github.com/Akhil30748">GitHub</a>
-        <a href="https://www.linkedin.com/in/sai-akhil-boddepalli-22594a27b/">LinkedIn</a>
+<main>
+  <section class="hero" aria-label="Introduction">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <h1>Sai Akhil<br>Boddepalli</h1>
+        <p class="role">Python developer. I build benchmarks and automated graders that test AI models.</p>
+        <a class="button" href="assets/Sai_Akhil_Boddepalli_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M5 2.5h9.5L19 7v14.5H5zM14 3v4.5h4.5M8.5 12.5h7M8.5 16.5h7"/></svg>Resume</a>
       </div>
+      <p class="now" aria-hidden="true"><span>Now grading</span><span id="now-name"></span><b id="now-score"></b></p>
     </div>
-    <img class="portrait" src="assets/akhil.jpg" alt="Sai Akhil Boddepalli" width="1145" height="1374">
-  </div>
+  </section>
+
+  <section class="section" id="grader">
+    <div class="wrap">
+      <h2>How my graders work</h2>
+      <p class="lead">My client work is confidential, so here is a small public example. Each submission is one step of a differential equation solver. The grader runs it on 960 tests and compares each result with the exact answer. Pick one to see it graded.</p>
+      <div id="lab" class="lab" hidden>
+        <div class="editor">
+          <div class="presets" role="group" aria-label="Submissions"></div>
+          <p class="sign"><span>step(f, t, y, h)</span> <span class="note"></span></p>
+          <pre tabindex="0" aria-label="Submitted code"><code></code></pre>
+          <div role="status"></div>
+        </div>
+        <div class="view"><canvas id="lab-canvas" role="img" aria-label="3D chart of the 960 test results"></canvas></div>
+      </div>
+      <noscript><p>The grader needs JavaScript.</p></noscript>
+      <dl class="rules">
+        <div><dt>One block, one test</dt><dd>Columns are 40 problems in five families. Rows are 24 step sizes.</dd></div>
+        <div><dt>Height is error</dt><dd>The scale is logarithmic. A block that rises through the white frame is over the tolerance and turns orange.</dd></div>
+        <div><dt>Fair to other methods</dt><dd>The tolerance is five times the error of a reference solver, so a different correct method passes too.</dd></div>
+        <div><dt>Safe against bad code</dt><dd>Each submission runs apart from the page and is stopped after two seconds if it does not finish.</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <section class="section" id="projects">
-    <h2>Projects</h2>
-    <div class="stack">
-      <article class="project">
-        <img src="assets/figures/heatfv-plate.png" alt="Temperature and heat flow in a heated plate, computed with heatfv" width="1040" height="546">
+    <div class="wrap">
+      <h2>Open-source solvers</h2>
+      <p class="lead">Each view below is drawn from the solver's own output. Drag to turn it.</p>
+      <article class="work">
+        <div class="view" style="background-image:url(assets/figures/wave.jpg)"><canvas data-scene="wave" role="img" aria-label="3D view of waves passing through two slits and interfering"></canvas></div>
+        <div>
+          <h3>wave-lab</h3>
+          <p>Wave equation simulator that runs in the browser. Add ripples, draw walls and change the wavelength while it runs.</p>
+          <div class="measure"><b>1e-10</b><span>energy drift limit over 3,000 steps, checked by the tests</span></div>
+          <div class="links"><a href="https://akhil30748.github.io/wave-lab/">Open the demo</a><a href="https://github.com/Akhil30748/wave-lab">Code</a><a href="portfolio.html#wavelab">Case study</a></div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="view" style="background-image:url(assets/figures/heat.jpg)"><canvas data-scene="heat" role="img" aria-label="3D temperature surface of a heated steel plate"></canvas></div>
         <div>
           <h3>heatfv</h3>
-          <p>Finite-volume solver for steady and transient heat conduction in two dimensions. It handles layered materials and fixed-temperature, flux and convection boundaries.</p>
+          <p>Finite-volume solver for steady and transient heat conduction, with layered materials and fixed-temperature, flux and convection boundaries.</p>
+          <div class="measure"><b>2.00</b><span>measured order of accuracy, theory 2</span></div>
           <div class="links"><a href="https://github.com/Akhil30748/heatfv">Code</a><a href="portfolio.html#heatfv">Case study</a></div>
         </div>
       </article>
-      <article class="project">
-        <img src="assets/figures/odekit-stiff.png" alt="Implicit solver following the exact solution of a stiff problem while RK4 diverges" width="840" height="588">
+      <article class="work">
+        <div class="view" style="background-image:url(assets/figures/lorenz.jpg)"><canvas data-scene="lorenz" role="img" aria-label="3D path of the Lorenz system"></canvas></div>
         <div>
           <h3>odekit</h3>
-          <p>Three solvers for ordinary differential equations, written in NumPy: fixed-step RK4, adaptive Dormand–Prince and an implicit method for stiff problems.</p>
+          <p>Three solvers for differential equations in NumPy: RK4, adaptive Dormand–Prince and an implicit method for stiff problems. Shown here on the Lorenz system.</p>
+          <div class="measure"><b>4.02</b><span>measured order of accuracy for RK4, theory 4</span></div>
           <div class="links"><a href="https://github.com/Akhil30748/odekit">Code</a><a href="portfolio.html#odekit">Case study</a></div>
         </div>
       </article>
-      <article class="project">
-        <img src="assets/figures/fem-l-shape.png" alt="Finite-element solution on an L-shaped domain" width="784" height="644">
+      <article class="work">
+        <div class="view" style="background-image:url(assets/figures/fem.jpg)"><canvas data-scene="fem" role="img" aria-label="3D solution surface on an L-shaped domain"></canvas></div>
         <div>
           <h3>fem-poisson</h3>
           <p>Finite-element solver for diffusion problems on triangular meshes, including domains that are not rectangles.</p>
+          <div class="measure"><b>1.99</b><span>measured order of accuracy, theory 2</span></div>
           <div class="links"><a href="https://github.com/Akhil30748/fem-poisson">Code</a><a href="portfolio.html#fem">Case study</a></div>
         </div>
       </article>
-      <article class="project">
-        <img src="assets/figures/wave-lab.png" alt="Simulated waves passing through two slits and interfering" width="1200" height="720">
-        <div>
-          <h3>wave-lab</h3>
-          <p>Wave equation simulator that runs in the browser. You can add ripples, draw walls and change the wavelength while it runs.</p>
-          <div class="links"><a href="https://akhil30748.github.io/wave-lab/">Demo</a><a href="https://github.com/Akhil30748/wave-lab">Code</a><a href="portfolio.html#wavelab">Case study</a></div>
-        </div>
-      </article>
-      <div class="table">
-        <table>
-          <caption>Order of accuracy, theory and measurement</caption>
-          <thead><tr><th scope="col">Solver</th><th scope="col">Method</th><th scope="col" class="num">Theory</th><th scope="col" class="num">Measured</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">heatfv</th><td>Finite volume, in space</td><td class="num">2</td><td class="num">2.00</td></tr>
-            <tr><th scope="row">odekit</th><td>RK4</td><td class="num">4</td><td class="num">4.02</td></tr>
-            <tr><th scope="row">odekit</th><td>Implicit (SDIRK2)</td><td class="num">2</td><td class="num">2.01</td></tr>
-            <tr><th scope="row">fem-poisson</th><td>Linear elements, solution</td><td class="num">2</td><td class="num">1.99</td></tr>
-            <tr><th scope="row">fem-poisson</th><td>Linear elements, gradient</td><td class="num">1</td><td class="num">1.00</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
   <section class="section" id="experience">
-    <h2>Experience</h2>
-    <div class="stack">
-      <article class="job">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lead">How an AI model gets tested, and the parts I have worked on.</p>
+    </div>
+    <div class="band" data-fallback><canvas id="pipeline" role="img" aria-label="3D diagram of five stages: training data, task, agent, grader and result. The stages for each job light up."></canvas></div>
+    <div class="wrap jobs">
+        <article class="job" data-role="turing">
         <header><h3>Scientific Computing Engineering Expert</h3><span class="dates">Oct 2026 – present</span></header>
         <p class="muted">Turing, Terminal-Bench-Science. Contract, remote</p>
         <ul>
@@ -113,7 +130,7 @@
           <li>Set scoring tolerances using an independent solver and more than 20 deliberately wrong submissions.</li>
         </ul>
       </article>
-      <article class="job">
+        <article class="job" data-role="mercor">
         <header><h3>Benchmark Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
         <p class="muted">Mercor. Contract, remote</p>
         <ul>
@@ -122,7 +139,7 @@
           <li>Started a further contract in December reviewing scientific computing tasks.</li>
         </ul>
       </article>
-      <article class="job">
+        <article class="job" data-role="tao">
         <header><h3>AI Data Analyst / AI Data Annotation Specialist</h3><span class="dates">Jun 2026 – Sep 2026</span></header>
         <p class="muted">Tao Digitals, Hyderabad</p>
         <ul>
@@ -134,45 +151,67 @@
   </section>
 
   <section class="section" id="services">
-    <h2>Services</h2>
-    <dl>
-      <div><dt>AI evaluation</dt><dd>Benchmark tasks, automated graders, and trials of AI models and coding agents.</dd></div>
-      <div><dt>Scientific Python</dt><dd>Numerical solvers, simulation, curve fitting, data processing and test suites.</dd></div>
-      <div><dt>Web development</dt><dd>REST APIs with Java and Spring Boot, React interfaces and MySQL databases.</dd></div>
-    </dl>
-  </section>
-
-  <section class="section" id="skills">
-    <h2>Skills</h2>
-    <dl>
-      <div><dt>Languages</dt><dd>Python, Java, SQL, JavaScript, Bash</dd></div>
-      <div><dt>Scientific computing</dt><dd>NumPy, SciPy, pandas, finite elements, finite volumes, ODE and PDE solvers, signal processing</dd></div>
-      <div><dt>Testing and tools</dt><dd>pytest, Docker, Git, Linux</dd></div>
-      <div><dt>Web</dt><dd>Spring Boot, React, REST APIs, MySQL, HTML, CSS</dd></div>
-    </dl>
-  </section>
-
-  <section class="section" id="education">
-    <h2>Education</h2>
-    <div class="stack tight">
-      <div><h3>B.Tech, Computer Science and Engineering</h3><p class="muted">KL University, 2026. CGPA 8.32/10</p></div>
-      <dl>
-        <div><dt>Certifications</dt><dd>Salesforce Certified AI Associate; Multicloud Network Certification; Wipro Talent Test, Java Full Stack; Core Python Course, DreamIndia Technologies</dd></div>
-        <div><dt>Awards</dt><dd>First Prize, Best Lyricist, Antara inter-university competition; Merit Certificate, HackVega Hackathon</dd></div>
-      </dl>
+    <div class="wrap">
+      <h2>Services</h2>
+      <div class="offers">
+        <div><canvas data-model="cubes" aria-hidden="true"></canvas><h3>AI evaluation</h3><p>Benchmark tasks, automated graders, and trials of AI models and coding agents.</p></div>
+        <div><canvas data-model="plate" aria-hidden="true"></canvas><h3>Scientific Python</h3><p>Numerical solvers, simulation, curve fitting, data processing and test suites.</p></div>
+        <div><canvas data-model="stack" aria-hidden="true"></canvas><h3>Web development</h3><p>REST APIs with Java and Spring Boot, React interfaces and MySQL databases.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="contact">
-    <h2>Contact</h2>
-    <div>
-      <p>Email is the best way to reach me: <a href="mailto:akhilworking98@gmail.com">akhilworking98@gmail.com</a>. You can also message me on <a href="https://www.linkedin.com/in/sai-akhil-boddepalli-22594a27b/">LinkedIn</a>.</p>
+  <section class="section" id="skills">
+    <div class="wrap">
+      <h2>Skills, by where I use them</h2>
+      <p class="lead">Cubes are projects and spheres are skills. A line means the project uses that skill. Point at one or tap it to follow its links.</p>
+      <div class="graph" data-fallback>
+        <div class="stage"><canvas id="skill-graph" aria-hidden="true"></canvas></div>
+        <p id="skill-caption" class="caption"></p>
+        <dl class="skill-text">
+          <div><dt>Languages</dt><dd>Python, Java, SQL, JavaScript, Bash</dd></div>
+          <div><dt>Scientific computing</dt><dd>NumPy, SciPy, pandas, finite elements, finite volumes, ODE and PDE solvers, signal processing</dd></div>
+          <div><dt>Web and tools</dt><dd>Spring Boot, React, MySQL, pytest, Docker, Git, Linux</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <img src="assets/akhil.jpg" alt="Sai Akhil Boddepalli" width="1145" height="1374" loading="lazy">
+      <div>
+        <h2>About</h2>
+        <p>I write benchmark tasks and automated graders that Turing and Mercor use to evaluate AI models. I also develop open-source numerical solvers in Python.</p>
+        <p>I live in Hyderabad, India, and I am available for remote roles and contract work.</p>
+        <dl>
+          <div><dt>Education</dt><dd>B.Tech, Computer Science and Engineering, KL University, 2026. CGPA 8.32/10</dd></div>
+          <div><dt>Certifications</dt><dd>Salesforce Certified AI Associate; Multicloud Network Certification; Wipro Talent Test, Java Full Stack; Core Python Course, DreamIndia Technologies</dd></div>
+          <div><dt>Awards</dt><dd>First Prize, Best Lyricist, Antara inter-university competition; Merit Certificate, HackVega Hackathon</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="band sign-off" data-fallback><canvas id="signature" role="img" aria-label="Sai Akhil, spelled in 3D blocks with waves moving through them"></canvas></div>
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="reach">
+        <a class="first" href="mailto:akhilworking98@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"/></svg><span><b>Email</b>akhilworking98@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/sai-akhil-boddepalli-22594a27b/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b>sai-akhil-boddepalli</span></a>
+        <a href="https://github.com/Akhil30748"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span><b>GitHub</b>Akhil30748</span></a>
+        <a href="assets/Sai_Akhil_Boddepalli_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M5 2.5h9.5L19 7v14.5H5zM14 3v4.5h4.5M8.5 12.5h7M8.5 16.5h7"/></svg><span><b>Resume</b>One page</span></a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sai Akhil Boddepalli</div>
+  <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
+<script src="grader.js"></script>
+<script src="sim.js"></script>
+<script type="module" src="scenes.js"></script>
 </body>
 </html>
