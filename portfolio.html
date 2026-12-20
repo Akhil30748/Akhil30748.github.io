@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
   <div class="wrap page-head">
     <h1>Case studies</h1>
     <p>Client work is confidential, so those entries describe my role without identifying the tasks.</p>
+    <p><a class="button plain" href="assets/Sai_Akhil_Boddepalli_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M5 2.5h9.5L19 7v14.5H5zM14 3v4.5h4.5M8.5 12.5h7M8.5 16.5h7"/></svg>Resume</a></p>
   </div>
 
   <section class="section" id="open-source">
@@ -84,13 +85,6 @@
     <h2>AI evaluation</h2>
     <div>
       <div class="view wide" data-fallback><canvas id="pipeline" data-role="mercor" role="img" aria-label="3D diagram of how an AI model is tested: training data, task, agent, grader, result"></canvas></div>
-      <article class="case" id="turing">
-        <h3>Engineering tasks for AI agents</h3>
-        <p class="muted">Turing, Terminal-Bench-Science. Five tasks</p>
-        <p>Each task gives an AI agent realistic engineering data and asks for specific results. The data comes from a physical model, so the correct answer is known but hidden from the agent.</p>
-        <p>For each task I write the data generator, instructions, reference solution and grader. I set the tolerances with an independent solver and more than 20 deliberately wrong submissions. In validation, both AI models tested scored 0 on one of the tasks, which also passed every automated review check.</p>
-        <p class="tools">Tools: Python, NumPy, SciPy, pytest, Docker</p>
-      </article>
       <article class="case" id="science">
         <h3>Scientific computing tasks</h3>
         <p class="muted">Mercor. Four tasks</p>
@@ -98,10 +92,24 @@
         <p>One task passed all 34 automated checks. I redesigned the grader of another after review, so that each run starts clean and earlier runs cannot affect the score.</p>
         <p class="tools">Tools: Python, NumPy, SciPy, pandas, Docker</p>
       </article>
+      <article class="case" id="outlier">
+        <h3>Evaluating AI coding assistants</h3>
+        <p class="muted">Outlier. Freelance, since December 2026</p>
+        <p>Each evaluation shows two answers from AI coding assistants to the same developer request. I decide which one a developer would prefer, and rate both against a written rubric covering structure, level of detail, formatting, jargon and tone.</p>
+        <p>I also check that each answer is honest about its own work: what it changed, what it verified and what it left untested. Every verdict comes with a short justification that names the differences that decided it.</p>
+        <p class="tools">Skills: code review, debugging analysis, rubric-based assessment, technical writing</p>
+      </article>
+      <article class="case" id="turing">
+        <h3>Engineering tasks for AI agents</h3>
+        <p class="muted">Turing, Terminal-Bench-Science. Five tasks, October to December 2026</p>
+        <p>Each task gives an AI agent realistic engineering data and asks for specific results. The data comes from a physical model, so the correct answer is known but hidden from the agent.</p>
+        <p>For each task I wrote the data generator, instructions, reference solution and grader. I set the tolerances with an independent solver and more than 20 deliberately wrong submissions. In validation, both AI models tested scored 0 on one of the tasks, which also passed every automated review check.</p>
+        <p class="tools">Tools: Python, NumPy, SciPy, pytest, Docker</p>
+      </article>
       <article class="case" id="longhorizon">
         <h3>Long-running coding tasks</h3>
-        <p class="muted">Mercor. Nine tasks</p>
-        <p>Each task asks an AI agent to rebuild an existing scientific program in standard Python, with output that matches the original exactly.</p>
+        <p class="muted">Mercor. Nine tasks, November to December 2026</p>
+        <p>Each task asked an AI agent to rebuild an existing scientific program in standard Python, with output that matches the original exactly.</p>
         <p>I built the hidden test cases and the grading environments, then ran three-hour agent trials. Only tasks where agents scored below 0.5 were kept. In testing, the graders handled 13 injected faults and 6 invalid submissions correctly.</p>
         <p class="tools">Tools: Python, C and C++ builds, Docker, Linux</p>
       </article>
@@ -134,8 +142,8 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js?v=7"></script>
-<script src="nav.js?v=7"></script>
-<script type="module" src="scenes.js?v=7"></script>
+<script src="sim.js?v=8"></script>
+<script src="nav.js?v=8"></script>
+<script type="module" src="scenes.js?v=8"></script>
 </body>
 </html>

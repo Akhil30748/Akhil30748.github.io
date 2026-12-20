@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="intro.js?v=7"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="intro.js?v=8"></script>
 </head>
 <body>
 
@@ -150,22 +150,31 @@
     </div>
     <div class="band" data-fallback><canvas id="pipeline" role="img" aria-label="3D diagram of five stages: training data, task, agent, grader and result. The stages for each job light up."></canvas></div>
     <div class="wrap jobs">
-        <article class="job" data-role="turing">
-        <header><h3>Scientific Computing Engineering Expert</h3><span class="dates">Oct 2026 – present</span></header>
-        <p class="muted">Turing, Terminal-Bench-Science. Contract, remote</p>
-        <ul>
-          <li>Built five mechanical engineering tasks that AI agents solve in a Linux terminal.</li>
-          <li>Write the data generator, instructions, reference solution and pytest grader for each task, packaged in Docker.</li>
-          <li>Set scoring tolerances using an independent solver and more than 20 deliberately wrong submissions.</li>
-        </ul>
-      </article>
         <article class="job" data-role="mercor">
         <header><h3>Benchmark Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
         <p class="muted">Mercor. Contract, remote</p>
         <ul>
-          <li>Built four scientific computing tasks and nine long-running coding tasks for AI agents.</li>
+          <li>Build scientific computing tasks for AI agents, with four delivered so far, and review tasks by other authors.</li>
+          <li>Built nine long-running coding tasks in a project that ended in December 2026.</li>
           <li>Ran timed three-hour agent trials to check that each coding task was difficult enough.</li>
-          <li>Started a further contract in December reviewing scientific computing tasks.</li>
+        </ul>
+      </article>
+        <article class="job" data-role="outlier">
+        <header><h3>AI Model Evaluator, Coding</h3><span class="dates">Dec 2026 – present</span></header>
+        <p class="muted">Outlier. Freelance, remote</p>
+        <ul>
+          <li>Compare pairs of AI coding-assistant responses to real developer prompts and judge which one a developer would prefer.</li>
+          <li>Rate each response against a written rubric, and check that it reports accurately what was changed and tested.</li>
+          <li>Write a short justification for every verdict.</li>
+        </ul>
+      </article>
+        <article class="job" data-role="turing">
+        <header><h3>Scientific Computing Engineering Expert</h3><span class="dates">Oct 2026 – Dec 2026</span></header>
+        <p class="muted">Turing, Terminal-Bench-Science. Contract, remote</p>
+        <ul>
+          <li>Built five mechanical engineering tasks that AI agents solve in a Linux terminal.</li>
+          <li>Wrote the data generator, instructions, reference solution and pytest grader for each task, packaged in Docker.</li>
+          <li>Set scoring tolerances using an independent solver and more than 20 deliberately wrong submissions.</li>
         </ul>
       </article>
         <article class="job" data-role="tao">
@@ -211,7 +220,7 @@
       <img src="assets/akhil.jpg" alt="Sai Akhil Boddepalli" width="1145" height="1374" loading="lazy">
       <div>
         <h2>About</h2>
-        <p>I write benchmark tasks and automated graders that Turing and Mercor use to evaluate AI models. I also develop open-source numerical solvers in Python.</p>
+        <p>I write benchmark tasks and automated graders for evaluating AI models, with work for Turing and Mercor, and I evaluate AI coding assistants for Outlier. I also develop open-source numerical solvers in Python.</p>
         <p>I live in Hyderabad, India, and I am available for remote roles and contract work.</p>
       </div>
     </div>
@@ -255,10 +264,10 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js?v=7"></script>
-<script src="ai-core.js?v=7"></script>
-<script src="sim.js?v=7"></script>
-<script src="nav.js?v=7"></script>
-<script type="module" src="scenes.js?v=7"></script>
+<script src="grader.js?v=8"></script>
+<script src="ai-core.js?v=8"></script>
+<script src="sim.js?v=8"></script>
+<script src="nav.js?v=8"></script>
+<script type="module" src="scenes.js?v=8"></script>
 </body>
 </html>
