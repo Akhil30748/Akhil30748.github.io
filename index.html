@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
-<script src="intro.js?v=8"></script>
+<link rel="stylesheet" href="styles.css?v=9">
+<script src="intro.js?v=9"></script>
 </head>
 <body>
 
@@ -150,13 +150,20 @@
     </div>
     <div class="band" data-fallback><canvas id="pipeline" role="img" aria-label="3D diagram of five stages: training data, task, agent, grader and result. The stages for each job light up."></canvas></div>
     <div class="wrap jobs">
-        <article class="job" data-role="mercor">
-        <header><h3>Benchmark Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
-        <p class="muted">Mercor. Contract, remote</p>
+        <article class="job" data-role="review">
+        <header><h3>Benchmark Reviewer, Scientific Computing</h3><span class="dates">Dec 2026 – present</span></header>
+        <p class="muted">Mercor. Hourly contract, remote</p>
         <ul>
-          <li>Build scientific computing tasks for AI agents, with four delivered so far, and review tasks by other authors.</li>
-          <li>Built nine long-running coding tasks in a project that ended in December 2026.</li>
-          <li>Ran timed three-hour agent trials to check that each coding task was difficult enough.</li>
+          <li>Review and validate scientific computing tasks written by other authors before they are accepted.</li>
+          <li>Selected for this contract after earlier task-author work for the same client.</li>
+        </ul>
+      </article>
+        <article class="job" data-role="author">
+        <header><h3>Scientific Computing Task Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
+        <p class="muted">Mercor. Hourly contract, remote</p>
+        <ul>
+          <li>Author and review scientific computing tasks for AI agents on a second, hourly project.</li>
+          <li>Package each task to run in Docker and check it with automated quality tools.</li>
         </ul>
       </article>
         <article class="job" data-role="outlier">
@@ -175,6 +182,23 @@
           <li>Built five mechanical engineering tasks that AI agents solve in a Linux terminal.</li>
           <li>Wrote the data generator, instructions, reference solution and pytest grader for each task, packaged in Docker.</li>
           <li>Set scoring tolerances using an independent solver and more than 20 deliberately wrong submissions.</li>
+        </ul>
+      </article>
+        <article class="job" data-role="longrun">
+        <header><h3>Benchmark Author, Long-Running Coding Tasks</h3><span class="dates">Nov 2026 – Dec 2026</span></header>
+        <p class="muted">Mercor. Hourly contract, remote</p>
+        <ul>
+          <li>Built nine tasks in which an AI agent rebuilds a scientific program in Python with matching output.</li>
+          <li>Ran timed three-hour agent trials and kept only tasks where agents scored below 0.5.</li>
+          <li>The graders handled 13 injected faults and 6 invalid submissions correctly.</li>
+        </ul>
+      </article>
+        <article class="job" data-role="science">
+        <header><h3>Benchmark Author, Scientific Computing Tasks</h3><span class="dates">Nov 2026</span></header>
+        <p class="muted">Mercor. Task-based contract, remote</p>
+        <ul>
+          <li>Built four scientific computing tasks, from proposal to reviewer sign-off.</li>
+          <li>One task passed all 34 of 34 automated checks.</li>
         </ul>
       </article>
         <article class="job" data-role="tao">
@@ -264,10 +288,10 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js?v=8"></script>
-<script src="ai-core.js?v=8"></script>
-<script src="sim.js?v=8"></script>
-<script src="nav.js?v=8"></script>
-<script type="module" src="scenes.js?v=8"></script>
+<script src="grader.js?v=9"></script>
+<script src="ai-core.js?v=9"></script>
+<script src="sim.js?v=9"></script>
+<script src="nav.js?v=9"></script>
+<script type="module" src="scenes.js?v=9"></script>
 </body>
 </html>

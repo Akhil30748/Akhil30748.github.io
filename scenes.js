@@ -2,7 +2,7 @@
 // output: waves are computed live by sim.js (from wave-lab); the rest is exported from
 // heatfv, odekit and fem-poisson.
 import * as THREE from "./assets/vendor/three.module.min.js";
-import { aiScenes } from "./ai-scenes.js?v=8";
+import { aiScenes } from "./ai-scenes.js?v=9";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paused = reduce;
@@ -908,7 +908,7 @@ function beam(canvas, view) {
   const covered = () => document.documentElement.classList.contains("intro");
   // Skipped on very small devices and when the visitor asked to save data; the threads still run.
   const light = (navigator.deviceMemory || 8) <= 2 || (navigator.connection && navigator.connection.saveData);
-  if (view.model && !light) import("./android.js?v=8").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
+  if (view.model && !light) import("./android.js?v=9").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
     m.bust.scale.setScalar(10.4); m.bust.rotation.y = Math.PI / 2; m.bust.position.set(-51, -1.1, 0);
     const c = document.createElement("canvas"), g = c.getContext("2d"), light = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     c.width = c.height = 256; light.addColorStop(0, "rgba(255,90,30,0.5)"); light.addColorStop(0.45, "rgba(255,80,25,0.14)"); light.addColorStop(1, "rgba(255,80,25,0)");
@@ -1026,7 +1026,7 @@ function text(string, size) {
 // How an AI model is tested. Items move through five stages; the grader rejects some of them.
 // The stages that belong to the selected job are lit.
 const STAGES = ["training data", "task", "agent", "grader", "result"];
-const ROLES = { turing: [1, 3], mercor: [1, 2, 3], outlier: [2, 3], tao: [0] };
+const ROLES = { review: [1, 3], author: [1, 3], outlier: [2, 3], turing: [1, 3], longrun: [1, 2, 3], science: [1, 3], mercor: [1, 2, 3], tao: [0] };
 function pipeline(canvas) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0c0d0f, 80, 190);
@@ -1066,7 +1066,7 @@ function pipeline(canvas) {
   const renderer = makeRenderer(canvas), camera = new THREE.PerspectiveCamera(30, 1, 1, 400);
   const on = new THREE.Color(0xf2f3f5), dim = new THREE.Color(0x4a5058), glow = new THREE.Color(0x6a6f76), none = new THREE.Color(0);
   const jobs = [...document.querySelectorAll("[data-role]")];
-  let active = canvas.dataset.role ? ROLES[canvas.dataset.role] : ROLES.mercor, clock = 0, fit = 1, auto = 0, hold = false;
+  let active = canvas.dataset.role ? ROLES[canvas.dataset.role] : ROLES.review, clock = 0, fit = 1, auto = 0, hold = false;
   const select = (job) => { active = ROLES[job.dataset.role]; jobs.forEach((j) => j.classList.toggle("active", j === job)); if (view) view.wake(); };
   let view = null;
   view = run(canvas, renderer, scene, camera, (dt) => {
@@ -1336,7 +1336,7 @@ function lab(root) {
     choices.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
     say("", "Grading", "960 tests");
     if (id === "loop" && board) board.wait();
-    worker = new Worker("grader.worker.js?v=8");
+    worker = new Worker("grader.worker.js?v=9");
     timer = setTimeout(() => reject("Stopped after 2 seconds. The code did not finish."), 2000);
     worker.onerror = (e) => reject(e.message || "The code could not run.");
     worker.onmessage = ({ data }) => {
