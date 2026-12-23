@@ -319,3 +319,4 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 .still-fem { background-image: url("assets/figures/fem.jpg"); }
 @media (min-width: 861px) and (max-width: 1240px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .still-judge { background-image: url("assets/figures/code-judge.png"); }
+.still-gate { background-image: url("assets/figures/gatehouse.png"); }

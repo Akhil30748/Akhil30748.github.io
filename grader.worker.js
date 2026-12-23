@@ -1,5 +1,5 @@
 // Grades one prepared example away from the page, so the page can stop it if it never finishes.
-importScripts("grader.js?v=10");
+importScripts("grader.js?v=11");
 onmessage = ({ data: id }) => {
   try {
     const example = Grader.PRESETS.find((p) => p.id === id);

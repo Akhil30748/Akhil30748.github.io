@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -40,6 +40,16 @@
     <div class="wrap split">
     <h2>Open source</h2>
     <div>
+      <article class="case" id="gatehouse">
+        <h3>Gatehouse: an authorization server and API gateway</h3>
+        <p class="muted">Personal project, built with the help of AI coding tools</p>
+        <p>Two servers that answer the two questions every protected system asks: who are you, and what are you allowed to do. The authorization server signs people and services in and issues signed tokens. The gateway stands in front of the services and checks every request against one rule table.</p>
+        <p>The protocol is written by hand in Java 21 on Spring Boot, with no security framework: the authorization code flow with PKCE, tokens tied to the client's key (DPoP), refresh tokens that work once and give away a stolen copy, revocation, and key rotation that breaks no live token. The gateway adds a rate limiter for each caller and a circuit breaker for each route.</p>
+        <p>The 206 tests include 81 that start the three real servers and attack them over HTTP. To check the tests themselves, five security checks were disabled one at a time, and the suite caught each one. The project's website explains the ideas in plain words and has a lab where a visitor fires twelve attacks at the running gateway.</p>
+        <div class="figures one"><img src="assets/figures/gatehouse-lab.png" alt="The Gatehouse lab: a request with a forged proof, the gateway's 401 answer, and the reason" width="1440" height="900" loading="lazy"></div>
+        <p class="tools">Tools: Java 21, Spring Boot, H2, JUnit, JavaScript</p>
+        <p><a href="https://github.com/Akhil30748/gatehouse">Code</a></p>
+      </article>
       <article class="case" id="codejudge">
         <h3>Code Judge: an online judge that catches shortcut solutions</h3>
         <p class="muted">Personal project, built with the help of AI coding tools</p>
@@ -152,8 +162,8 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js?v=10"></script>
-<script src="nav.js?v=10"></script>
-<script type="module" src="scenes.js?v=10"></script>
+<script src="sim.js?v=11"></script>
+<script src="nav.js?v=11"></script>
+<script type="module" src="scenes.js?v=11"></script>
 </body>
 </html>
