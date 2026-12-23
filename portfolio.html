@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -40,6 +40,16 @@
     <div class="wrap split">
     <h2>Open source</h2>
     <div>
+      <article class="case" id="codejudge">
+        <h3>Code Judge: an online judge that catches shortcut solutions</h3>
+        <p class="muted">Personal project, built with the help of AI coding tools</p>
+        <p>A web application where people submit Python solutions and a server grades them. Most judges compare output with one fixed answer list. This one writes new random, edge-case and performance tests for every submission, so a leaked or memorised answer list is worth nothing.</p>
+        <p>Submitted code runs in a Docker container with no network, a read-only file system and memory and process limits. The expected answers never enter the container: it receives inputs and returns outputs, and the comparison happens outside. Each result explains itself in plain sentences, and a shortcut earns no points.</p>
+        <p>Sign-in uses short-lived access tokens and rotating refresh tokens that detect a stolen copy. Submissions wait in a job queue kept in the database, so a restart loses nothing. The 192 tests include endless loops, memory bombs, forbidden operations and forged output, and run automatically on every change.</p>
+        <div class="figures one"><img src="assets/figures/code-judge-levels.png" alt="One problem solved four ways in Code Judge: a shortcut, an honest bug, a brute-force method and an optimal solution, each with its verdict and score" width="1440" height="900" loading="lazy"></div>
+        <p class="tools">Tools: Python, FastAPI, SQLite, Docker, pytest, JavaScript</p>
+        <p><a href="https://github.com/Akhil30748/code-judge">Code</a></p>
+      </article>
       <article class="case" id="heatfv">
         <h3>heatfv: heat conduction solver</h3>
         <p class="muted">Personal project</p>
@@ -142,8 +152,8 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js?v=9"></script>
-<script src="nav.js?v=9"></script>
-<script type="module" src="scenes.js?v=9"></script>
+<script src="sim.js?v=10"></script>
+<script src="nav.js?v=10"></script>
+<script type="module" src="scenes.js?v=10"></script>
 </body>
 </html>

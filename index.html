@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
-<script src="intro.js?v=9"></script>
+<link rel="stylesheet" href="styles.css?v=10">
+<script src="intro.js?v=10"></script>
 </head>
 <body>
 
@@ -63,6 +63,22 @@
         <div><dt><canvas data-model="fair" aria-hidden="true"></canvas>Fair to other methods</dt><dd>The tolerance is five times the error of a reference solver, so a different correct method passes too.</dd></div>
         <div><dt><canvas data-model="sandbox" aria-hidden="true"></canvas>Safe against bad code</dt><dd>Each submission runs apart from the page and is stopped after two seconds if it does not finish.</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="section" id="judge">
+    <div class="wrap">
+      <h2>Code Judge</h2>
+      <p class="lead">The same idea as my client work, built as a public project you can read end to end.</p>
+      <article class="work">
+        <div class="view still-judge" role="img" aria-label="The Code Judge landing page: a code window judging a solution, with one bar for each test"></div>
+        <div>
+          <h3>An online judge that catches shortcut solutions</h3>
+          <p>A web application where people submit Python solutions and a server grades them. It writes new tests for every submission and runs the code in a Docker sandbox, so code that memorises answers fails. Every verdict comes with a reason in plain words.</p>
+          <div class="measure"><b>192</b><span>automated tests, run on every change, including inside the sandbox</span></div>
+          <div class="links"><a href="https://github.com/Akhil30748/code-judge">Code</a><a href="portfolio.html#codejudge">Case study</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -288,10 +304,10 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js?v=9"></script>
-<script src="ai-core.js?v=9"></script>
-<script src="sim.js?v=9"></script>
-<script src="nav.js?v=9"></script>
-<script type="module" src="scenes.js?v=9"></script>
+<script src="grader.js?v=10"></script>
+<script src="ai-core.js?v=10"></script>
+<script src="sim.js?v=10"></script>
+<script src="nav.js?v=10"></script>
+<script type="module" src="scenes.js?v=10"></script>
 </body>
 </html>
