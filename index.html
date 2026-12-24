@@ -15,27 +15,72 @@
 <meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=12">
-<script src="intro.js?v=12"></script>
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#5a616b" stroke-width="2.4"/><circle class="spin" cx="20" cy="20" r="16" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-dasharray="26 75"/><path d="M3 27c8 0 10-9 17-9s9-5 17-5" fill="none" stroke="#f2f3f5" stroke-width="2.4"/></svg><span>Sai Akhil Boddepalli</span></a>
-    <nav aria-label="Main"><a href="#grader">Grader</a><a href="#projects">Solvers</a><a href="#ai">How AI works</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="portfolio.html">Case studies</a><a href="#contact">Contact</a><span class="glide" aria-hidden="true"></span></nav>
+    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f4ecd8"/><path d="M27 12.5h-8a4.25 4.25 0 0 0 0 8.5h2.5a4.25 4.25 0 0 1 0 8.5H13" fill="none" stroke="#0b1f1a" stroke-width="3.6" stroke-linecap="round"/><circle class="dot" cx="27.5" cy="12.5" r="3.3" fill="#ff6f4e"/></svg><span>Sai Akhil Boddepalli</span></a>
+    <nav aria-label="Main"><a href="#journey">Journey</a><a href="#grader">Grader</a><a href="#projects">Solvers</a><a href="#ai">How AI works</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="portfolio.html">Case studies</a><a href="#contact">Contact</a><span class="glide" aria-hidden="true"></span></nav>
+    <button id="sound" type="button" hidden aria-pressed="false" aria-label="Sound"><i aria-hidden="true"></i><span>Sound off</span></button>
     <button id="jump" type="button" hidden aria-haspopup="dialog"><span class="wide">Jump to</span><kbd>Ctrl K</kbd><span class="narrow">Menu</span></button>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main>
-  <section class="hero" aria-label="Introduction">
+  <section class="journey" id="journey" aria-label="My journey so far">
+    <div class="j-stick">
+      <canvas id="journey-canvas" aria-hidden="true"></canvas>
+      <div class="j-title">
+        <p class="j-kicker">Sai Akhil Boddepalli</p>
+        <h1>From a college bag to testing <em>AI models.</em></h1>
+        <p class="j-lead">It started with a college bag and a laptop. Scroll to walk the road with me.</p>
+        <p class="j-actions"><a class="button" href="#now">Skip to my work</a><a class="button plain" href="assets/Sai_Akhil_Boddepalli_Resume.pdf">Resume</a></p>
+      </div>
+      <p class="j-hint" aria-hidden="true">Scroll<i></i></p>
+      <p class="j-hud" aria-hidden="true"><b>01 / 08  University</b><span class="hx">X 000.0</span><span class="hd">000%</span></p>
+      <div class="j-bar" aria-hidden="true"><i></i></div>
+      <i class="j-corner tl"></i><i class="j-corner tr"></i><i class="j-corner bl"></i><i class="j-corner br"></i>
+      <ol class="j-chapters">
+        <li><span class="j-when">2022 · Chapter one</span><h2>The university</h2><p>I joined KL University for a B.Tech in Computer Science and Engineering.</p></li>
+        <li><span class="j-when">Chapter two</span><h2>Classes and friends</h2><p>Four years of classes, labs and late nights before exams, with friends beside me. This is where I learned Python, Java and SQL.</p></li>
+        <li><span class="j-when">Chapter three</span><h2>Singing and song writing</h2><p>Alongside my studies I wrote songs and sang them on stage. I won First Prize in song writing and First Prize in singing.</p></li>
+        <li><span class="j-when">2026 · Chapter four</span><h2>The degree</h2><p>I finished my B.Tech with First Class with Distinction, at a CGPA of 8.32, with my father and mother standing beside me.</p></li>
+        <li><span class="j-when">2026 · Chapter five</span><h2>Hyderabad</h2><p>I went to Hyderabad and attended walk-in after walk-in. Every one had a long queue and the same board: experience required.</p></li>
+        <li><span class="j-when">Chapter six</span><h2>Tao Digitals</h2><p>My first job, in Hyderabad: AI data annotation. I labelled the text, images, audio and video that AI models learn from.</p></li>
+        <li><span class="j-when">Chapter seven</span><h2>Turing, from home</h2><p>Then remote work: AI evaluation, model testing and scientific computing at Turing, and later Mercor and Outlier, writing benchmarks and graders.</p></li>
+        <li><span class="j-when">Today · Chapter eight</span><h2>Where I stand</h2><p>Everything I have built and learned so far.</p></li>
+      </ol>
+      <div class="j-rail" role="group" aria-label="Chapters of the journey">
+        <button type="button">University</button><button type="button">Classes</button><button type="button">Singing</button><button type="button">Degree</button><button type="button">Hyderabad</button><button type="button">Tao Digitals</button><button type="button">Turing</button><button type="button">Today</button>
+      </div>
+      <div class="j-hub">
+        <p class="j-legend"><span class="k-project">Projects</span><span class="k-work">Where I worked</span><span class="k-skill">Skills</span></p>
+        <p class="j-tip"><b>Today.</b> Everything around me is something I built, a place I worked, or a skill I use. Drag to turn the ring, and open any of them.</p>
+      </div>
+      <aside class="j-panel" hidden aria-label="Details">
+        <button class="j-close" type="button">Close</button>
+        <p class="j-kind"></p>
+        <h3></h3>
+        <p class="j-where"></p>
+        <h4>What I did</h4>
+        <p class="j-what"></p>
+        <h4>The problem it solved</h4>
+        <p class="j-solved"></p>
+        <p class="j-links"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hero" id="now" aria-label="What I do now">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <h1><span class="ln"><span>Sai Akhil</span></span> <span class="ln"><span>Boddepalli</span></span></h1>
+        <h2 class="big"><span class="ln"><span>Today I test</span></span> <span class="ln"><span>AI models.</span></span></h2>
         <p class="role">Python developer. I build benchmarks and automated graders that test AI models.</p>
         <a class="button" href="assets/Sai_Akhil_Boddepalli_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M5 2.5h9.5L19 7v14.5H5zM14 3v4.5h4.5M8.5 12.5h7M8.5 16.5h7"/></svg>Resume</a>
       </div>
@@ -59,7 +104,7 @@
       <noscript><p>The grader needs JavaScript.</p></noscript>
       <dl class="rules">
         <div><dt><canvas data-model="tests" aria-hidden="true"></canvas>One thread, one test</dt><dd>960 threads: 40 problems in five families, each at 24 step sizes.</dd></div>
-        <div><dt><canvas data-model="ring" aria-hidden="true"></canvas>The ring is the tolerance</dt><dd>A thread that flies through it passed. One that misses turns orange, and bends further away the larger its error.</dd></div>
+        <div><dt><canvas data-model="ring" aria-hidden="true"></canvas>The ring is the tolerance</dt><dd>A thread that flies through it passed. One that misses turns yellow, and bends further away the larger its error.</dd></div>
         <div><dt><canvas data-model="fair" aria-hidden="true"></canvas>Fair to other methods</dt><dd>The tolerance is five times the error of a reference solver, so a different correct method passes too.</dd></div>
         <div><dt><canvas data-model="sandbox" aria-hidden="true"></canvas>Safe against bad code</dt><dd>Each submission runs apart from the page and is stopped after two seconds if it does not finish.</dd></div>
       </dl>
@@ -176,13 +221,13 @@
         <div class="show">
           <div class="stage"><canvas id="ai-canvas" role="img" aria-label="3D animation of the selected topic"></canvas><p class="readout" aria-hidden="true"></p></div>
           <div class="texts">
-            <div role="tabpanel" id="panel-network" aria-labelledby="tab-network"><h3>Neural network</h3><p class="say">A network is layers of simple units. Each one adds up its inputs and passes on a number.</p><p>Two spirals are wound into each other, so no straight line can separate them. At every step the network measures its mistakes and changes its weights a little. The surface is its answer at each point. Watch it bend until the orange points sit high and the silver ones low.</p></div>
+            <div role="tabpanel" id="panel-network" aria-labelledby="tab-network"><h3>Neural network</h3><p class="say">A network is layers of simple units. Each one adds up its inputs and passes on a number.</p><p>Two spirals are wound into each other, so no straight line can separate them. At every step the network measures its mistakes and changes its weights a little. The surface is its answer at each point. Watch it bend until the yellow points sit high and the silver ones low.</p></div>
             <div role="tabpanel" id="panel-tokens" aria-labelledby="tab-tokens"><h3>Tokenization</h3><p class="say">A language model reads numbers, so text is first cut into pieces called tokens.</p><p>This tokenizer learned from word counts. It joins the two neighbors that appear together most often, then repeats. Each step leaves its row behind, so you can see letters grow into word parts. At the end every token gets its number.</p></div>
-            <div role="tabpanel" id="panel-embeddings" aria-labelledby="tab-embeddings"><h3>Embeddings</h3><p class="say">Each word becomes a point in space. Words used in similar ways land close together.</p><p>Nobody told it what an animal or a vehicle is. It counted which words share the same sentences, kept the three strongest directions, and the groups formed by themselves. The orange line connects a word to its closest match. Overlapping words are moved slightly apart so you can read them.</p></div>
+            <div role="tabpanel" id="panel-embeddings" aria-labelledby="tab-embeddings"><h3>Embeddings</h3><p class="say">Each word becomes a point in space. Words used in similar ways land close together.</p><p>Nobody told it what an animal or a vehicle is. It counted which words share the same sentences, kept the three strongest directions, and the groups formed by themselves. The yellow line connects a word to its closest match. Overlapping words are moved slightly apart so you can read them.</p></div>
             <div role="tabpanel" id="panel-attention" aria-labelledby="tab-attention"><h3>Attention</h3><p class="say">To understand one word, the model looks at all the others and weighs them.</p><p>Here "it" could mean the cat or the toy. Each word asks a question, every word offers an answer, and the best matches get the thickest arcs. The weights always add up to 100%. The vectors behind this small example were set by hand.</p></div>
             <div role="tabpanel" id="panel-nextword" aria-labelledby="tab-nextword"><h3>Language model</h3><p class="say">A language model gives every possible next word a chance, picks one, and starts again.</p><p>This tiny one counts which words follow the last two in a short text. The columns are the chances. One word is drawn, joins the sentence, and becomes part of the next question. Large models do the same job with far better predictions.</p></div>
             <div role="tabpanel" id="panel-steps" aria-labelledby="tab-steps"><h3>Chain of thought</h3><p class="say">Hard questions get easier when they are split into steps that can be checked.</p><p>The field has one dot for every unit of the answer. The multiplication is split into a round part and a small part. Each is counted, then the two are added. Writing out steps like this often helps AI models too, and it shows where an answer went wrong.</p></div>
-            <div role="tabpanel" id="panel-tuning" aria-labelledby="tab-tuning"><h3>Fine-tuning</h3><p class="say">A model that already knows something related needs far fewer examples.</p><p>Both curves see the same nine examples for the same number of rounds. The orange one starts from earlier training, the silver one from zero. The short lines show the errors that are left, and the orange curve gets close first.</p></div>
+            <div role="tabpanel" id="panel-tuning" aria-labelledby="tab-tuning"><h3>Fine-tuning</h3><p class="say">A model that already knows something related needs far fewer examples.</p><p>Both curves see the same nine examples for the same number of rounds. The yellow one starts from earlier training, the silver one from zero. The short lines show the errors that are left, and the yellow curve gets close first.</p></div>
             <div role="tabpanel" id="panel-retrieval" aria-labelledby="tab-retrieval"><h3>Retrieval (RAG)</h3><p class="say">The system searches documents first, then answers from what it found.</p><p>The question sits in the middle. Each document moves toward it by how well its words match. The closest one is passed on, and the answer comes from its text. That ties the answer to a source you can check.</p></div>
             <div role="tabpanel" id="panel-agent" aria-labelledby="tab-agent"><h3>AI agents</h3><p class="say">An agent decides what to do, uses a tool, reads the result and decides again.</p><p>The goal is to report an average temperature. The agent searches for the numbers, runs code to calculate, then calls an API to send the report. The tools here are simulated. Testing whether an agent really reaches its goal is what I do at Turing and Mercor.</p></div>
           </div>
@@ -199,24 +244,21 @@
     <div class="band" data-fallback><canvas id="pipeline" role="img" aria-label="3D diagram of five stages: training data, task, agent, grader and result. The stages for each job light up."></canvas></div>
     <div class="wrap jobs">
         <article class="job" data-role="review">
-        <header><h3>Benchmark Reviewer, Scientific Computing</h3><span class="dates">Dec 2026 – present</span></header>
-        <p class="muted">Mercor. Hourly contract, remote</p>
+        <header><span class="state now">Active</span><p class="org"><b>Mercor</b>Hourly contract, remote</p><h3>Benchmark Reviewer, Scientific Computing</h3><span class="dates">Dec 2026 – present</span></header>
         <ul>
           <li>Review and validate scientific computing tasks written by other authors before they are accepted.</li>
           <li>Selected for this contract after earlier task-author work for the same client.</li>
         </ul>
       </article>
         <article class="job" data-role="author">
-        <header><h3>Scientific Computing Task Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
-        <p class="muted">Mercor. Hourly contract, remote</p>
+        <header><span class="state now">Active</span><p class="org"><b>Mercor</b>Hourly contract, remote</p><h3>Scientific Computing Task Author and Reviewer</h3><span class="dates">Nov 2026 – present</span></header>
         <ul>
           <li>Author and review scientific computing tasks for AI agents on a second, hourly project.</li>
           <li>Package each task to run in Docker and check it with automated quality tools.</li>
         </ul>
       </article>
         <article class="job" data-role="outlier">
-        <header><h3>AI Model Evaluator, Coding</h3><span class="dates">Dec 2026 – present</span></header>
-        <p class="muted">Outlier. Freelance, remote</p>
+        <header><span class="state now">Active</span><p class="org"><b>Outlier</b>Freelance, remote</p><h3>AI Model Evaluator, Coding</h3><span class="dates">Dec 2026 – present</span></header>
         <ul>
           <li>Compare pairs of AI coding-assistant responses to real developer prompts and judge which one a developer would prefer.</li>
           <li>Rate each response against a written rubric, and check that it reports accurately what was changed and tested.</li>
@@ -224,8 +266,7 @@
         </ul>
       </article>
         <article class="job" data-role="turing">
-        <header><h3>Scientific Computing Engineering Expert</h3><span class="dates">Oct 2026 – Dec 2026</span></header>
-        <p class="muted">Turing, Terminal-Bench-Science. Contract, remote</p>
+        <header><span class="state">Completed</span><p class="org"><b>Turing, Terminal-Bench-Science</b>Contract, remote</p><h3>Scientific Computing Engineering Expert</h3><span class="dates">Oct 2026 – Dec 2026</span></header>
         <ul>
           <li>Built five mechanical engineering tasks that AI agents solve in a Linux terminal.</li>
           <li>Wrote the data generator, instructions, reference solution and pytest grader for each task, packaged in Docker.</li>
@@ -233,8 +274,7 @@
         </ul>
       </article>
         <article class="job" data-role="longrun">
-        <header><h3>Benchmark Author, Long-Running Coding Tasks</h3><span class="dates">Nov 2026 – Dec 2026</span></header>
-        <p class="muted">Mercor. Hourly contract, remote</p>
+        <header><span class="state">Completed</span><p class="org"><b>Mercor</b>Hourly contract, remote</p><h3>Benchmark Author, Long-Running Coding Tasks</h3><span class="dates">Nov 2026 – Dec 2026</span></header>
         <ul>
           <li>Built nine tasks in which an AI agent rebuilds a scientific program in Python with matching output.</li>
           <li>Ran timed three-hour agent trials and kept only tasks where agents scored below 0.5.</li>
@@ -242,16 +282,14 @@
         </ul>
       </article>
         <article class="job" data-role="science">
-        <header><h3>Benchmark Author, Scientific Computing Tasks</h3><span class="dates">Nov 2026</span></header>
-        <p class="muted">Mercor. Task-based contract, remote</p>
+        <header><span class="state">Completed</span><p class="org"><b>Mercor</b>Task-based contract, remote</p><h3>Benchmark Author, Scientific Computing Tasks</h3><span class="dates">Nov 2026</span></header>
         <ul>
           <li>Built four scientific computing tasks, from proposal to reviewer sign-off.</li>
           <li>One task passed all 34 of 34 automated checks.</li>
         </ul>
       </article>
         <article class="job" data-role="tao">
-        <header><h3>AI Data Analyst / AI Data Annotation Specialist</h3><span class="dates">Jun 2026 – Sep 2026</span></header>
-        <p class="muted">Tao Digitals, Hyderabad</p>
+        <header><span class="state">Completed</span><p class="org"><b>Tao Digitals</b>Hyderabad</p><h3>AI Data Analyst / AI Data Annotation Specialist</h3><span class="dates">Jun 2026 – Sep 2026</span></header>
         <ul>
           <li>Labeled and checked text, image, audio and video data for training AI models.</li>
           <li>Flagged ambiguous cases and inconsistent labels.</li>
@@ -262,11 +300,12 @@
 
   <section class="section" id="services">
     <div class="wrap">
-      <h2>Services</h2>
+      <h2>What I do</h2>
+      <p class="lead">Three kinds of work. Each one has a project behind it that you can open and read.</p>
       <div class="offers">
-        <div><canvas data-model="network" aria-hidden="true"></canvas><h3>AI evaluation</h3><p>Benchmark tasks, automated graders, and trials of AI models and coding agents.</p></div>
-        <div><canvas data-model="fit" aria-hidden="true"></canvas><h3>Scientific Python</h3><p>Numerical solvers, simulation, curve fitting, data processing and test suites.</p></div>
-        <div><canvas data-model="web" aria-hidden="true"></canvas><h3>Web development</h3><p>REST APIs with Java and Spring Boot, React interfaces and MySQL databases.</p></div>
+        <div><canvas data-model="network" aria-hidden="true"></canvas><div class="body"><p class="kicker">01 · AI Engineer</p><h3>AI evaluation and agents</h3><p>I build the tests that AI models are measured by: benchmark tasks, automated graders, and trials of agents that use tools. I check the grader as carefully as the model.</p><ul class="chips"><li>LLM agents</li><li>Tool use</li><li>Benchmarks</li><li>Graders</li><li>Judge calibration</li><li>Statistics</li></ul><a class="go" href="#proctor">See Proctor</a></div></div>
+        <div><canvas data-model="fit" aria-hidden="true"></canvas><div class="body"><p class="kicker">02 · Python Developer</p><h3>Python back ends and scientific code</h3><p>Web services, sandboxes that run untrusted code safely, numerical solvers and the test suites that keep them correct.</p><ul class="chips"><li>Python</li><li>FastAPI</li><li>NumPy</li><li>SciPy</li><li>pytest</li><li>Docker</li><li>SQLite</li></ul><a class="go" href="#judge">See Code Judge</a></div></div>
+        <div><canvas data-model="web" aria-hidden="true"></canvas><div class="body"><p class="kicker">03 · Java Developer</p><h3>Java services and security</h3><p>An OAuth 2.1 authorization server and an API gateway, written from the published specifications: signed tokens, key rotation, rate limits and circuit breakers.</p><ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>OAuth 2.1</li><li>JWT</li><li>Maven</li><li>JUnit</li></ul><a class="go" href="#gatehouse">See Gatehouse</a></div></div>
       </div>
     </div>
   </section>
@@ -274,14 +313,17 @@
   <section class="section" id="skills">
     <div class="wrap">
       <h2>Skills, by where I use them</h2>
-      <p class="lead">Diamonds are projects and spheres are skills. A line means the project uses that skill. Point at one or tap it to follow its links.</p>
+      <p class="lead">Diamonds are projects and spheres are skills. A line means the project uses that skill. Point at one, or tap it, to see what it connects to.</p>
       <div class="graph" data-fallback>
         <div class="stage"><canvas id="skill-graph" aria-hidden="true"></canvas></div>
         <p id="skill-caption" class="caption"></p>
         <dl class="skill-text">
           <div><dt>Languages</dt><dd>Python, Java, SQL, JavaScript, Bash</dd></div>
-          <div><dt>Scientific computing</dt><dd>NumPy, SciPy, pandas, finite elements, finite volumes, ODE and PDE solvers, signal processing</dd></div>
-          <div><dt>Web and tools</dt><dd>Spring Boot, React, MySQL, pytest, Docker, Git, Linux</dd></div>
+          <div><dt>AI engineering</dt><dd>LLM agents, tool use, benchmark tasks, automated graders, judge calibration, statistics for evaluation</dd></div>
+          <div><dt>Python</dt><dd>FastAPI, NumPy, SciPy, pandas, pytest, SQLite, finite elements, finite volumes, ODE and PDE solvers</dd></div>
+          <div><dt>Java</dt><dd>Java 21, Spring Boot, OAuth 2.1, JWT, Maven, JUnit, MySQL</dd></div>
+          <div><dt>3D web</dt><dd>Three.js, WebGL, GLSL shaders, skeletal animation, Web Audio</dd></div>
+          <div><dt>Tools</dt><dd>Docker, Git, Linux, React</dd></div>
         </dl>
       </div>
     </div>
@@ -289,11 +331,20 @@
 
   <section class="section" id="about">
     <div class="wrap about">
-      <img src="assets/akhil.jpg" alt="Sai Akhil Boddepalli" width="1145" height="1374" loading="lazy">
+      <figure><img src="assets/akhil.jpg" alt="Sai Akhil Boddepalli" width="1145" height="1374" loading="lazy"><figcaption><b>Sai Akhil Boddepalli</b><br>Hyderabad, India · Open to remote work</figcaption></figure>
       <div>
         <h2>About</h2>
-        <p>I write benchmark tasks and automated graders for evaluating AI models, with work for Turing and Mercor, and I evaluate AI coding assistants for Outlier. I also develop open-source numerical solvers in Python.</p>
-        <p>I live in Hyderabad, India, and I am available for remote roles and contract work.</p>
+        <p class="say">I am a Python developer who tests AI models for a living.</p>
+        <p>I write the benchmark tasks that AI agents are asked to solve, and the automated graders that decide whether they solved them. I have done this for Turing and Mercor, and I evaluate AI coding assistants for Outlier.</p>
+        <p>I started in 2026 at Tao Digitals in Hyderabad, labelling the text, images, audio and video that models learn from. That showed me how much a model depends on the quality of its data, and it led me into evaluation: scientific computing tasks, long-running coding tasks, and reviewing other authors' work before it is accepted.</p>
+        <p>Outside client work I build things end to end. Proctor is an evaluation lab for AI agents. Code Judge is an online judge that catches solutions which memorise the answers. Gatehouse is an OAuth 2.1 authorization server and API gateway in Java. I also maintain four open-source numerical solvers in Python, and I built this site, including its 3D scenes.</p>
+        <p>I hold a B.Tech in Computer Science and Engineering from KL University (2022 to 2026, CGPA 8.32). I write and sing songs, and won first prize for both in college. I am available for remote roles and contract work.</p>
+        <ul class="facts">
+          <li><b>3</b><span>full projects, each with a live write-up</span></li>
+          <li><b>516</b><span>automated tests across those three projects</span></li>
+          <li><b>4</b><span>open-source numerical solvers</span></li>
+          <li><b>8.32</b><span>CGPA, B.Tech in Computer Science</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -320,7 +371,7 @@
   </section>
 
   <section class="section contact" id="contact">
-    <div class="band sign-off" data-fallback><canvas id="signature" role="img" aria-label="Sai Akhil, built up as a Fourier series, from circles at the back to sharp letters at the front"></canvas></div>
+    <div class="band sign-off" data-fallback><p class="roles"><small>This is</small><span id="role">AI Trainer</span></p><canvas id="standee" aria-hidden="true"></canvas><canvas id="signature" role="img" aria-label="Sai Akhil, built up as a Fourier series, from circles at the back to sharp letters at the front"></canvas></div>
     <div class="wrap">
       <h2>Contact</h2>
       <div class="reach">
@@ -336,10 +387,11 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js?v=12"></script>
-<script src="ai-core.js?v=12"></script>
-<script src="sim.js?v=12"></script>
-<script src="nav.js?v=12"></script>
-<script type="module" src="scenes.js?v=12"></script>
+<script src="grader.js?v=18"></script>
+<script src="ai-core.js?v=18"></script>
+<script src="sim.js?v=18"></script>
+<script src="nav.js?v=18"></script>
+<script type="module" src="journey.js?v=18"></script>
+<script type="module" src="scenes.js?v=18"></script>
 </body>
 </html>

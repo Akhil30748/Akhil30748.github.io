@@ -15,15 +15,17 @@
 <meta property="og:image" content="https://akhil30748.github.io/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#5a616b" stroke-width="2.4"/><circle class="spin" cx="20" cy="20" r="16" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-dasharray="26 75"/><path d="M3 27c8 0 10-9 17-9s9-5 17-5" fill="none" stroke="#f2f3f5" stroke-width="2.4"/></svg><span>Sai Akhil Boddepalli</span></a>
+    <a class="name" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f4ecd8"/><path d="M27 12.5h-8a4.25 4.25 0 0 0 0 8.5h2.5a4.25 4.25 0 0 1 0 8.5H13" fill="none" stroke="#0b1f1a" stroke-width="3.6" stroke-linecap="round"/><circle class="dot" cx="27.5" cy="12.5" r="3.3" fill="#ff6f4e"/></svg><span>Sai Akhil Boddepalli</span></a>
     <nav aria-label="Main"><a href="index.html#grader">Grader</a><a href="index.html#projects">Solvers</a><a href="index.html#ai">How AI works</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="portfolio.html" aria-current="page">Case studies</a><a href="index.html#contact">Contact</a><span class="glide" aria-hidden="true"></span></nav>
+    <button id="sound" type="button" hidden aria-pressed="false" aria-label="Sound"><i aria-hidden="true"></i><span>Sound off</span></button>
     <button id="jump" type="button" hidden aria-haspopup="dialog"><span class="wide">Jump to</span><kbd>Ctrl K</kbd><span class="narrow">Menu</span></button>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -172,8 +174,9 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js?v=12"></script>
-<script src="nav.js?v=12"></script>
-<script type="module" src="scenes.js?v=12"></script>
+<script src="sim.js?v=18"></script>
+<script src="nav.js?v=18"></script>
+<script type="module" src="feel.js"></script>
+<script type="module" src="scenes.js?v=18"></script>
 </body>
 </html>

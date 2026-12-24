@@ -28,9 +28,9 @@ function studio(renderer) {
   panel(7, 2.4, -2, 9, 4, 0xdfe8f5, 9);
   panel(0.7, 11, -9, 2, 3, 0xe8eef8, 13);
   panel(0.4, 9, 7.5, 3, 6, 0xffffff, 10);
-  panel(6, 6, 8, -1, -6, 0xff4a12, 9);
-  panel(0.8, 12, -6, 0, -8, 0xff5a1c, 16);
-  panel(9, 1, 1, -8, 3, 0xff5a1c, 3.2);
+  panel(6, 6, 8, -1, -6, 0xeaa200, 9);
+  panel(0.8, 12, -6, 0, -8, 0xffb81f, 16);
+  panel(9, 1, 1, -8, 3, 0xffb81f, 3.2);
   panel(3, 0.5, 3, 6, 8, 0xffffff, 5);
   const map = gen.fromScene(room, 0.012).texture;
   room.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } });
@@ -43,7 +43,7 @@ export async function android(renderer, { cols, rows }) {
   const lacquer = new THREE.MeshPhysicalMaterial({ color: 0x060607, metalness: 0.15, roughness: 0.17, clearcoat: 1, clearcoatRoughness: 0.03, envMap: env, envMapIntensity: 1.05 });
   const steel = new THREE.MeshStandardMaterial({ color: 0xb9bfc8, metalness: 1, roughness: 0.16, envMap: env, envMapIntensity: 1.1 });
   const dark = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, metalness: 0.6, roughness: 0.3, clearcoat: 0.6, envMap: env, envMapIntensity: 0.9 });
-  const hot = new THREE.MeshBasicMaterial({ color: 0xff6a2b });
+  const hot = new THREE.MeshBasicMaterial({ color: 0xffc533 });
 
   const tests = new Float32Array(cols * rows), map = new THREE.DataTexture(tests, cols, rows, THREE.RedFormat, THREE.FloatType);
   map.needsUpdate = true;
@@ -62,10 +62,10 @@ export async function android(renderer, { cols, rows }) {
         float fail = texture2D(uTests, (cell + 0.5) / vec2(${cols}.0, ${rows}.0)).r, done = smoothstep(0.0, 0.05, uFront - uv.x);
         float spot = smoothstep(0.38, 0.20, length(f * vec2(1.25, 0.95)));
         float twinkle = 0.72 + 0.28 * sin(uTime * 3.0 + cell.x * 1.7 + cell.y * 2.3);
-        vec3 tone = mix(vec3(0.62, 0.70, 0.82), vec3(1.0, 0.17, 0.025), fail);
+        vec3 tone = mix(vec3(0.62, 0.70, 0.82), vec3(1.0, 0.66, 0.05), fail);
         float scan = exp(-pow((uv.x - uFront) * 26.0, 2.0));
-        totalEmissiveRadiance += uOn * inside * (tone * spot * (0.04 + done * twinkle * mix(0.62, 0.95, fail)) + vec3(1.0, 0.45, 0.2) * scan * 1.6);
-        totalEmissiveRadiance += uOn * vec3(1.0, 0.16, 0.03) * 0.03 * done * fail * inside;`);
+        totalEmissiveRadiance += uOn * inside * (tone * spot * (0.04 + done * twinkle * mix(0.62, 0.95, fail)) + vec3(1.0, 0.77, 0.2) * scan * 1.6);
+        totalEmissiveRadiance += uOn * vec3(1.0, 0.66, 0.05) * 0.03 * done * fail * inside;`);
   };
   // Panel lines are drawn in the material, so they stay sharp at any distance. Each rule returns the
   // distance to a line on the surface; the third number says how brightly it glows.
@@ -81,7 +81,7 @@ export async function android(renderer, { cols, rows }) {
           vec3 q = vSpot * ${scale.toFixed(6)}; float seam = 0.0, heat = 0.0, l;
           ${rules}
           gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.004), seam);
-          gl_FragColor.rgb += vec3(1.0, 0.16, 0.025) * heat;`);
+          gl_FragColor.rgb += vec3(1.0, 0.66, 0.05) * heat;`);
     };
     return m;
   };
@@ -126,7 +126,7 @@ export async function android(renderer, { cols, rows }) {
   }
 
   // Neck: ribs around a glowing core, with cables running down to the collar.
-  const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 1.5, 32), new THREE.MeshBasicMaterial({ color: 0xff4a12 }));
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 1.5, 32), new THREE.MeshBasicMaterial({ color: 0xeaa200 }));
   spine.position.set(0, -1.55, -0.3); bust.add(spine);
   for (let i = 0; i < 11; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.36 + 0.008 * i, 0.052, 14, 60), i % 5 === 4 ? steel : dark); r.rotation.x = Math.PI / 2 - 0.1; r.position.set(0, -0.92 - i * 0.118, -0.33 + i * 0.004); bust.add(r); }
   const P = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -134,7 +134,7 @@ export async function android(renderer, { cols, rows }) {
   for (const side of [1, -1]) for (const [a, b, c, d, r, m] of runs) bust.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, b, c, d].map(([x, y, z]) => P(x * side, y, z))), 40, r, 12), m));
   bust.add(head);
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.4), rim = new THREE.DirectionalLight(0xff5a1c, 3.4), low = new THREE.PointLight(0xff5a1c, 9, 7, 1.8);
+  const key = new THREE.DirectionalLight(0xffffff, 1.4), rim = new THREE.DirectionalLight(0xffb81f, 3.4), low = new THREE.PointLight(0xffb81f, 9, 7, 1.8);
   key.position.set(-4, 6, 5); rim.position.set(5, 1, -6); low.position.set(0.9, -1.5, 1.7);
   bust.add(key, rim, low);
 

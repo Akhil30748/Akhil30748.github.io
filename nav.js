@@ -49,7 +49,7 @@
     ["Links", [
       ["Resume", "assets/Sai_Akhil_Boddepalli_Resume.pdf", "One page"], ["Email", "mailto:akhilworking98@gmail.com", "akhilworking98@gmail.com"],
       ["LinkedIn", "https://www.linkedin.com/in/sai-akhil-boddepalli-22594a27b/", "Profile"], ["GitHub", "https://github.com/Akhil30748", "Code"],
-      ["wave-lab demo", "https://akhil30748.github.io/wave-lab/", "Opens the simulator"], ["Play the opening again", "index.html", "960 tests, one ring"],
+      ["wave-lab demo", "https://akhil30748.github.io/wave-lab/", "Opens the simulator"], ["Walk the journey again", "index.html#journey", "From college to today"],
     ]],
   ];
 

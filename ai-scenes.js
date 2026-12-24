@@ -263,7 +263,7 @@ export function aiScenes({ THREE, dots, strands, SILVER, ORANGE, STEEL, smooth }
 
     // An agent picks a tool, reads what comes back and decides again until the goal is met.
     agent(root, say) {
-      const TOOLS = [["search", -20, 3, -7], ["code", 20, 3, -7], ["api", 0, -5, 17]], SEG = 60, loops = strands(3 * SEG + 5 * 40), TRAIL = 20, comet = dots(TRAIL + 4), core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(4.4, 1)), new THREE.LineBasicMaterial({ color: 0xdfe4ea }));
+      const TOOLS = [["search", -20, 3, -7], ["code", 20, 3, -7], ["api", 0, -5, 17]], SEG = 60, loops = strands(3 * SEG + 5 * 40), TRAIL = 20, comet = dots(TRAIL + 4), core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(4.4, 1)), new THREE.LineBasicMaterial({ color: 0xeee6d2 }));
       root.add(loops.mesh, comet.mesh, core);
       const tags = TOOLS.map(([n, x, y, z]) => { const c = chip(root, n === "api" ? "API" : n, { size: 2.1, box: true }); c.position.set(x, y + 4.6, z); return c; }), notes = TOOLS.map(([, x, y, z]) => { const c = chip(root, "", { size: 1.6 }); c.position.set(x, y - 4.6, z); return c; }), goal = chip(root, "goal", { size: 2.2, mono: false, color: WHITE });
       goal.position.set(0, 15.5, 0);

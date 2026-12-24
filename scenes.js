@@ -2,13 +2,13 @@
 // output: waves are computed live by sim.js (from wave-lab); the rest is exported from
 // heatfv, odekit and fem-poisson.
 import * as THREE from "./assets/vendor/three.module.min.js";
-import { aiScenes } from "./ai-scenes.js?v=12";
+import { aiScenes } from "./ai-scenes.js?v=18";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paused = reduce;
 
 // One color scale for every scene: black, graphite, silver, orange.
-const STOPS = [[0, "#15171a"], [0.35, "#5b616a"], [0.62, "#b4bac2"], [0.8, "#ff6a2b"], [1, "#ffd8c4"]];
+const STOPS = [[0, "#10302a"], [0.35, "#5b616a"], [0.62, "#c5d3c8"], [0.8, "#ffc533"], [1, "#fff0c2"]];
 const LUT = new Float32Array(256 * 3);
 for (let i = 0; i < 256; i++) {
   const t = i / 255;
@@ -23,7 +23,7 @@ function paint(array, offset, t) {
 }
 
 function lights(scene) {
-  scene.add(new THREE.HemisphereLight(0xdfe5ee, 0x0c0d0f, 1.1));
+  scene.add(new THREE.HemisphereLight(0xdfe5ee, 0x0a211c, 1.1));
   const key = new THREE.DirectionalLight(0xffffff, 3.2);
   key.position.set(-30, 50, -30);
   const fill = new THREE.DirectionalLight(0xcfd6e0, 1.1);
@@ -38,7 +38,7 @@ const load = (name) => fetch(`assets/data/${name}.json`).then((r) => {
 
 const builders = {};
 
-const ORANGE = new THREE.Color(0xff6a2b), SILVER = new THREE.Color(0xdfe4ea), STEEL = new THREE.Color(0x59616c);
+const ORANGE = new THREE.Color(0xffc533), SILVER = new THREE.Color(0xeee6d2), STEEL = new THREE.Color(0x4b7768);
 // Simple repeatable random numbers, so each scene behaves the same on every visit.
 function dice(seed) { return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
 
@@ -102,14 +102,14 @@ Object.assign(builders, {
       fragmentShader: `varying float vH;
         void main() {
           float a = min(1.0, abs(vH) * 1.5), d = length(gl_PointCoord - 0.5);
-          vec3 c = vH > 0.0 ? mix(vec3(0.40, 0.44, 0.50), vec3(1.0, 0.46, 0.20), smoothstep(0.12, 0.62, vH)) : vec3(0.62, 0.68, 0.76);
+          vec3 c = vH > 0.0 ? mix(vec3(0.40, 0.44, 0.50), vec3(1.0, 0.77, 0.20), smoothstep(0.12, 0.62, vH)) : vec3(0.62, 0.68, 0.76);
           gl_FragColor = vec4(c, smoothstep(0.5, 0.3, d) * (0.2 + 0.8 * a));
         }`,
     }));
     sea.frustumCulled = false;
     const size = new THREE.Vector2();
     sea.onBeforeRender = (renderer, _, camera) => { scale.value = (0.6 * renderer.getDrawingBufferSize(size).y * camera.projectionMatrix.elements[5]) / 2; };
-    const dark = new THREE.MeshBasicMaterial({ color: 0x1d2024 }), edge = new THREE.LineBasicMaterial({ color: 0xdfe4ea });
+    const dark = new THREE.MeshBasicMaterial({ color: 0x1d2024 }), edge = new THREE.LineBasicMaterial({ color: 0xeee6d2 });
     for (const [a, b] of [[0, MID - 16], [MID - 10, MID + 10], [MID + 16, NY]]) {
       const g = new THREE.BoxGeometry(2.4, 12, b - a), w = new THREE.Mesh(g, dark);
       w.position.set(SLIT + 1 - NX / 2, 1, (a + b) / 2 - NY / 2);
@@ -312,7 +312,7 @@ Object.assign(builders, {
     const web = strands(links.length + sizes[3]), glow = dots(nodes.flat().length + BEADS);
     links.forEach(([l, i, j], k) => web.place(k, nodes[l][i], nodes[l + 1][j]));
     nodes[3].forEach((p, j) => web.place(links.length + j, p, [RING, 0, 0]));
-    const hoop = new THREE.Mesh(new THREE.TorusGeometry(8.6, 0.16, 14, 90), new THREE.MeshBasicMaterial({ color: 0xf2f3f5 }));
+    const hoop = new THREE.Mesh(new THREE.TorusGeometry(8.6, 0.16, 14, 90), new THREE.MeshBasicMaterial({ color: 0xf4ecd8 }));
     hoop.rotation.y = Math.PI / 2; hoop.position.x = RING;
     root.add(web.mesh, glow.mesh, hoop);
     caption(root, "model", -6, -12.6, 0); caption(root, "grader", RING, -12.6, 0);
@@ -355,7 +355,7 @@ Object.assign(builders, {
     for (let i = 0; i < G * G; i++) { if (i % G) edges.push([i - 1, i]); if (i >= G) edges.push([i - G, i]); }
     const net = strands(edges.length), gaps = strands(N), points = dots(N), coef = new Float64Array(modes.length), z = new Float32Array(G * G);
     const body = new THREE.PlaneGeometry(W, W, G - 1, G - 1).rotateX(-Math.PI / 2);
-    const skin = new THREE.Mesh(body, new THREE.MeshBasicMaterial({ color: 0x0c0d0f, transparent: true, opacity: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));
+    const skin = new THREE.Mesh(body, new THREE.MeshBasicMaterial({ color: 0x0a211c, transparent: true, opacity: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));
     skin.renderOrder = -1;
     root.add(skin, net.mesh, gaps.mesh, points.mesh);
     let data, time;
@@ -400,23 +400,23 @@ Object.assign(builders, {
     const box = (x, y, w, h) => [[[x, y, 0], [x + w, y, 0]], [[x + w, y, 0], [x + w, y + h, 0]], [[x + w, y + h, 0], [x, y + h, 0]], [[x, y + h, 0], [x, y, 0]]];
     const page = new THREE.Group(), ROWS = 5, rows = [], bars = [];
     page.position.set(-17, 1, 0); page.rotation.y = 0.5;
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(20, 16), new THREE.MeshBasicMaterial({ color: 0x1b1e22, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(20, 16), new THREE.MeshBasicMaterial({ color: 0x133229, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
     back.position.z = -0.1;
     page.add(back, wire([...box(-10, -8, 20, 16), [[-10, 5.6, 0], [10, 5.6, 0]], [[-5, -8, 0], [-5, 5.6, 0]]], SILVER, 0.75));
-    const slab = (x, y, w, h, c = 0xdfe4ea, o = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: THREE.DoubleSide })); m.position.set(x, y, 0.05); page.add(m); return m; };
-    for (let i = 0; i < 3; i++) slab(-9 + i * 1.3, 6.8, 0.75, 0.75, i ? 0x7b838e : 0xff6a2b);
+    const slab = (x, y, w, h, c = 0xeee6d2, o = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: THREE.DoubleSide })); m.position.set(x, y, 0.05); page.add(m); return m; };
+    for (let i = 0; i < 3; i++) slab(-9 + i * 1.3, 6.8, 0.75, 0.75, i ? 0x7b838e : 0xffc533);
     slab(3, 6.8, 12, 1, 0x3b4148);
-    for (let i = 0; i < 4; i++) slab(-7.5, 4.2 - i * 1.9, 3.4, 0.8, 0x59616c);
-    for (let i = 0; i < ROWS; i++) { slab(2.5, 4 - i * 1.5, 13.4, 0.95, 0x2c3036); rows.push(slab(2.5, 4 - i * 1.5, 13.4, 0.95, 0xdfe4ea, 0)); bars.push(slab(-2.7 + i * 2.6, -7.4, 1.7, 1, 0xff6a2b)); }
+    for (let i = 0; i < 4; i++) slab(-7.5, 4.2 - i * 1.9, 3.4, 0.8, 0x4b7768);
+    for (let i = 0; i < ROWS; i++) { slab(2.5, 4 - i * 1.5, 13.4, 0.95, 0x24493e); rows.push(slab(2.5, 4 - i * 1.5, 13.4, 0.95, 0xeee6d2, 0)); bars.push(slab(-2.7 + i * 2.6, -7.4, 1.7, 1, 0xffc533)); }
     root.add(page);
 
-    const hub = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(3.1, 1)), new THREE.LineBasicMaterial({ color: 0xdfe4ea })), hoop = new THREE.Mesh(new THREE.TorusGeometry(4.7, 0.12, 12, 70), new THREE.MeshBasicMaterial({ color: 0xf2f3f5 }));
+    const hub = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(3.1, 1)), new THREE.LineBasicMaterial({ color: 0xeee6d2 })), hoop = new THREE.Mesh(new THREE.TorusGeometry(4.7, 0.12, 12, 70), new THREE.MeshBasicMaterial({ color: 0xf4ecd8 }));
     hub.position.set(4, 1, 0); hoop.position.copy(hub.position);
     root.add(hub, hoop);
 
     const disks = [0, 1, 2].map((i) => {
       const g = new THREE.Group(), y = 5.6 - i * 4.6, edge = new THREE.MeshBasicMaterial({ color: 0x8a929d });
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(4.7, 4.7, 3.4, 48), new THREE.MeshBasicMaterial({ color: 0x1b1e22 })));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(4.7, 4.7, 3.4, 48), new THREE.MeshBasicMaterial({ color: 0x133229 })));
       for (const h of [1.7, -1.7]) { const t = new THREE.Mesh(new THREE.TorusGeometry(4.7, 0.11, 10, 64), edge); t.rotation.x = Math.PI / 2; t.position.y = h; g.add(t); }
       g.position.set(21, y, 0); root.add(g);
       return edge;
@@ -455,7 +455,7 @@ Object.assign(builders, {
 
 // Small models for the four rules of the grader.
 const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-function hoop(root, radius, x, color = 0xf2f3f5) { const m = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.17, 12, 80), new THREE.MeshBasicMaterial({ color })); m.rotation.y = Math.PI / 2; m.position.x = x; root.add(m); return m; }
+function hoop(root, radius, x, color = 0xf4ecd8) { const m = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.17, 12, 80), new THREE.MeshBasicMaterial({ color })); m.rotation.y = Math.PI / 2; m.position.x = x; root.add(m); return m; }
 Object.assign(builders, {
   // The real result of the "Shortcut" example, filled in test by test.
   async tests(root) {
@@ -510,7 +510,7 @@ Object.assign(builders, {
   },
   // Code that never finishes circles inside its own box until the two-second timer stops it.
   async sandbox(root) {
-    const wall = (w) => { const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, w, w)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xdfe4ea, transparent: true })); root.add(m); return m; };
+    const wall = (w) => { const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, w, w)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xeee6d2, transparent: true })); root.add(m); return m; };
     const box = wall(21), N = 70, trail = strands(N), head = dots(1), CLOCK = 80, clock = strands(CLOCK);
     root.add(trail.mesh, head.mesh, clock.mesh);
     for (let i = 0; i < CLOCK; i++) { const p = (k) => { const a = Math.PI / 2 - (k / CLOCK) * Math.PI * 2; return [Math.cos(a) * 17.5, Math.sin(a) * 17.5, 0]; }; clock.place(i, p(i), p(i + 0.8)); }
@@ -670,7 +670,7 @@ function credentials(canvas) {
 function makeRenderer(canvas, antialias = true) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-  renderer.setClearColor(0x0c0d0f);
+  renderer.setClearColor(0x0a211c);
   return renderer;
 }
 
@@ -765,7 +765,7 @@ async function project(canvas) {
   if (readout.textContent) canvas.after(readout);
   const renderer = makeRenderer(canvas, false);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.4));
-  renderer.setClearColor(0x131518);
+  renderer.setClearColor(0x0e2a24);
   lights(scene);
   scene.add(root);
   const camera = new THREE.PerspectiveCamera(38, 1, 1, 400);
@@ -817,7 +817,7 @@ const TINT = `
   varying float vFail, vS;
   vec3 tint(float heat) {
     vec3 calm = mix(vec3(0.50, 0.55, 0.62), vec3(0.96, 0.97, 1.0), heat);
-    vec3 fail = mix(vec3(1.0, 0.34, 0.10), vec3(1.0, 0.80, 0.62), heat);
+    vec3 fail = mix(vec3(1.0, 0.70, 0.10), vec3(1.0, 0.92, 0.62), heat);
     return mix(calm, fail, vFail);
   }`;
 const RING_X = 0.6 * 66 - 41, RING_R = 4.4;
@@ -880,11 +880,11 @@ function beam(canvas, view) {
   root.add(lines, points);
 
   // The tolerance ring and the submitted code.
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.13, 16, 120), new THREE.MeshBasicMaterial({ color: 0xf2f3f5 }));
-  const halo = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.5, 12, 120), new THREE.MeshBasicMaterial({ color: 0xf2f3f5, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.13, 16, 120), new THREE.MeshBasicMaterial({ color: 0xf4ecd8 }));
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.5, 12, 120), new THREE.MeshBasicMaterial({ color: 0xf4ecd8, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
   ring.rotation.y = halo.rotation.y = Math.PI / 2;
   ring.position.x = halo.position.x = RING_X;
-  const core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.1, 1)), new THREE.LineBasicMaterial({ color: 0xd5dae0 }));
+  const core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.1, 1)), new THREE.LineBasicMaterial({ color: 0xddd5c0 }));
   core.position.x = -41;
   root.add(ring, halo, core);
 
@@ -908,7 +908,7 @@ function beam(canvas, view) {
   const covered = () => document.documentElement.classList.contains("intro");
   // Skipped on very small devices and when the visitor asked to save data; the threads still run.
   const light = (navigator.deviceMemory || 8) <= 2 || (navigator.connection && navigator.connection.saveData);
-  if (view.model && !light) import("./android.js?v=12").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
+  if (view.model && !light) import("./android.js?v=18").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
     m.bust.scale.setScalar(10.4); m.bust.rotation.y = Math.PI / 2; m.bust.position.set(-51, -1.1, 0);
     const c = document.createElement("canvas"), g = c.getContext("2d"), light = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     c.width = c.height = 256; light.addColorStop(0, "rgba(255,90,30,0.5)"); light.addColorStop(0.45, "rgba(255,80,25,0.14)"); light.addColorStop(1, "rgba(255,80,25,0)");
@@ -1012,7 +1012,7 @@ function text(string, size) {
   const c = document.createElement("canvas"), g = c.getContext("2d");
   c.width = 1024; c.height = 128;
   g.font = '500 88px Geist, "Segoe UI", Arial, sans-serif';
-  g.fillStyle = "#a9afb8"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#a9c0b3"; g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(string, 512, 66);
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
@@ -1029,10 +1029,10 @@ const STAGES = ["training data", "task", "agent", "grader", "result"];
 const ROLES = { review: [1, 3], author: [1, 3], outlier: [2, 3], turing: [1, 3], longrun: [1, 2, 3], science: [1, 3], mercor: [1, 2, 3], tao: [0] };
 function pipeline(canvas) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0c0d0f, 80, 190);
+  scene.fog = new THREE.Fog(0x0a211c, 80, 190);
   lights(scene);
   const GAPX = 15, x0 = -30, gates = STAGES.map((name, i) => {
-    const material = new THREE.MeshStandardMaterial({ color: 0x4a5058, metalness: 0.4, roughness: 0.4, emissive: 0x000000 });
+    const material = new THREE.MeshStandardMaterial({ color: 0x3d6457, metalness: 0.4, roughness: 0.4, emissive: 0x000000 });
     const x = x0 + i * GAPX, g = new THREE.Group();
     const hoop = new THREE.Mesh(new THREE.TorusGeometry(6.4, 0.42, 20, 90), material);
     hoop.rotation.y = Math.PI / 2; hoop.position.set(x, 4.4, 0); g.add(hoop);
@@ -1064,7 +1064,7 @@ function pipeline(canvas) {
     items.instanceMatrix.needsUpdate = items.instanceColor.needsUpdate = true;
   }
   const renderer = makeRenderer(canvas), camera = new THREE.PerspectiveCamera(30, 1, 1, 400);
-  const on = new THREE.Color(0xf2f3f5), dim = new THREE.Color(0x4a5058), glow = new THREE.Color(0x6a6f76), none = new THREE.Color(0);
+  const on = new THREE.Color(0xf4ecd8), dim = new THREE.Color(0x3d6457), glow = new THREE.Color(0x6a6f76), none = new THREE.Color(0);
   const jobs = [...document.querySelectorAll("[data-role]")];
   let active = canvas.dataset.role ? ROLES[canvas.dataset.role] : ROLES.review, clock = 0, fit = 1, auto = 0, hold = false;
   const select = (job) => { active = ROLES[job.dataset.role]; jobs.forEach((j) => j.classList.toggle("active", j === job)); if (view) view.wake(); };
@@ -1098,11 +1098,15 @@ function pipeline(canvas) {
 
 // Skills linked to the projects that use them, laid out by a small force simulation.
 const USES = {
+  Proctor: ["Python", "FastAPI", "SQLite", "pytest", "LLM agents", "Statistics", "Benchmarks"],
+  "Code Judge": ["Python", "FastAPI", "Docker", "pytest", "Graders"],
+  Gatehouse: ["Java", "Spring Boot", "OAuth 2.1", "JWT", "Maven", "JUnit"],
+  "AI evaluation": ["Python", "NumPy", "SciPy", "pandas", "pytest", "Docker", "Linux", "Benchmarks", "Graders", "LLM agents"],
   heatfv: ["Python", "NumPy", "SciPy", "pytest"],
   odekit: ["Python", "NumPy", "SciPy", "pytest"],
   "fem-poisson": ["Python", "NumPy", "SciPy", "pytest"],
-  "AI evaluation": ["Python", "NumPy", "SciPy", "pandas", "pytest", "Docker", "Linux"],
   "wave-lab": ["JavaScript"],
+  "This website": ["JavaScript", "Three.js", "WebGL", "GLSL shaders"],
   "Peer Review System": ["Java", "Spring Boot", "React", "JavaScript", "MySQL"],
   "Grocery Application": ["Python", "MySQL"],
 };
@@ -1111,7 +1115,7 @@ function skillGraph(canvas) {
   const names = [...Object.keys(USES), ...new Set(Object.values(USES).flat())], projects = Object.keys(USES).length;
   const links = Object.entries(USES).flatMap(([p, list]) => list.map((k) => [names.indexOf(p), names.indexOf(k)]));
   const near = names.map((_, i) => new Set(links.flatMap(([a, b]) => (a === i ? [b] : b === i ? [a] : []))));
-  const pos = names.map((_, i) => { const y = 1 - (2 * (i + 0.5)) / names.length, r = Math.sqrt(1 - y * y), a = i * 2.39996; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(18); });
+  const pos = names.map((_, i) => { const y = 1 - (2 * (i + 0.5)) / names.length, r = Math.sqrt(1 - y * y), a = i * 2.39996; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(24); });
   const d = new THREE.Vector3();
   for (let step = 0; step < 500; step++) {
     const move = pos.map((p) => p.clone().multiplyScalar(-0.012));
@@ -1138,7 +1142,7 @@ function skillGraph(canvas) {
   root.add(new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ vertexColors: true })));
   const tags = names.map((n, i) => { const t = document.createElement("span"); t.className = i < projects ? "tag project" : "tag"; t.textContent = n; t.setAttribute("aria-hidden", "true"); box.append(t); return t; });
 
-  const bright = new THREE.Color(0xff6a2b), plain = [new THREE.Color(0x9aa1ab), new THREE.Color(0xd5dae0)], faint = new THREE.Color(0x4a5058), wire = new THREE.Color(0x4d545d), off = new THREE.Color(0x363c44);
+  const bright = new THREE.Color(0xffc533), plain = [new THREE.Color(0x9aa1ab), new THREE.Color(0xddd5c0)], faint = new THREE.Color(0x3d6457), wire = new THREE.Color(0x4d545d), off = new THREE.Color(0x363c44);
   let chosen = -1;
   function select(i) {
     if (i === chosen) return;
@@ -1236,14 +1240,14 @@ function signature(canvas) {
       void main() {
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         float wave = exp(-pow((aLayer - uFront) * 9.0, 2.0)), run = pow(fract(aArc - uTime * 0.16 + aSeed + aLayer * 0.35), 12.0);
-        vC = mix(mix(vec3(0.36, 0.40, 0.46), vec3(0.85, 0.88, 0.93), aLayer), vec3(1.0, 0.45, 0.18), smoothstep(0.55, 1.0, aLayer));
+        vC = mix(mix(vec3(0.36, 0.40, 0.46), vec3(0.85, 0.88, 0.93), aLayer), vec3(1.0, 0.77, 0.20), smoothstep(0.55, 1.0, aLayer));
         vA = 0.12 + 0.2 * aLayer * aLayer + 0.5 * wave + 0.65 * run;
       }`,
     fragmentShader: "varying vec3 vC; varying float vA; void main() { gl_FragColor = vec4(vC, vA); }",
   }));
   // The front of the name: a filled face and a bright edge.
   const map = new THREE.CanvasTexture(art.canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(art.w * unit, art.h * unit), new THREE.MeshBasicMaterial({ map, color: 0xff6a2b, transparent: true, opacity: 0.9, depthWrite: false }));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(art.w * unit, art.h * unit), new THREE.MeshBasicMaterial({ map, color: 0xffc533, transparent: true, opacity: 0.9, depthWrite: false }));
   face.position.z = 0.1;
   // The rotating circles of each letter, drawing its outline.
   const ARMS = 14, pens = series.length, circles = strands(pens * ARMS * 24), arms = strands(pens * ARMS), tips = dots(pens);
@@ -1290,7 +1294,7 @@ function signature(canvas) {
 function hero(canvas) {
   const section = canvas.closest("section");
   const board = beam(canvas, {
-    area: section, background: 0x0c0d0f, model: true,
+    area: section, background: 0x0a211c, model: true,
     shift: (aspect) => (aspect < 0.9 ? [0.25, -0.2] : [0.215, 0.02]),
   });
   const list = ["shortcut", "bug", "rk4", "euler", "other"].map((id) => Grader.PRESETS.find((p) => p.id === id));
@@ -1318,7 +1322,7 @@ function lab(root) {
   const code = root.querySelector("code"), status = root.querySelector("[role=status]"), note = root.querySelector(".note");
   const choices = root.querySelector(".presets"), canvas = document.getElementById("lab-canvas");
   let board = null, worker = null, timer = 0, chosen = "";
-  try { board = beam(canvas, { area: canvas, background: 0x0c0d0f, zoom: 0.95, shift: () => [0, 0] }); }
+  try { board = beam(canvas, { area: canvas, background: 0x0a211c, zoom: 0.95, shift: () => [0, 0] }); }
   catch (err) { console.warn("3D grader view unavailable", err); canvas.remove(); }
   const say = (kind, head, detail) => {
     status.className = kind;
@@ -1336,7 +1340,7 @@ function lab(root) {
     choices.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
     say("", "Grading", "960 tests");
     if (id === "loop" && board) board.wait();
-    worker = new Worker("grader.worker.js?v=12");
+    worker = new Worker("grader.worker.js?v=18");
     timer = setTimeout(() => reject("Stopped after 2 seconds. The code did not finish."), 2000);
     worker.onerror = (e) => reject(e.message || "The code could not run.");
     worker.onmessage = ({ data }) => {
