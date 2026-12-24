@@ -2,7 +2,7 @@
 // output: waves are computed live by sim.js (from wave-lab); the rest is exported from
 // heatfv, odekit and fem-poisson.
 import * as THREE from "./assets/vendor/three.module.min.js";
-import { aiScenes } from "./ai-scenes.js?v=11";
+import { aiScenes } from "./ai-scenes.js?v=12";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paused = reduce;
@@ -908,7 +908,7 @@ function beam(canvas, view) {
   const covered = () => document.documentElement.classList.contains("intro");
   // Skipped on very small devices and when the visitor asked to save data; the threads still run.
   const light = (navigator.deviceMemory || 8) <= 2 || (navigator.connection && navigator.connection.saveData);
-  if (view.model && !light) import("./android.js?v=11").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
+  if (view.model && !light) import("./android.js?v=12").then(({ android }) => android(renderer, { cols: COLS, rows: ROWS })).then((m) => {
     m.bust.scale.setScalar(10.4); m.bust.rotation.y = Math.PI / 2; m.bust.position.set(-51, -1.1, 0);
     const c = document.createElement("canvas"), g = c.getContext("2d"), light = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     c.width = c.height = 256; light.addColorStop(0, "rgba(255,90,30,0.5)"); light.addColorStop(0.45, "rgba(255,80,25,0.14)"); light.addColorStop(1, "rgba(255,80,25,0)");
@@ -1336,7 +1336,7 @@ function lab(root) {
     choices.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
     say("", "Grading", "960 tests");
     if (id === "loop" && board) board.wait();
-    worker = new Worker("grader.worker.js?v=11");
+    worker = new Worker("grader.worker.js?v=12");
     timer = setTimeout(() => reject("Stopped after 2 seconds. The code did not finish."), 2000);
     worker.onerror = (e) => reject(e.message || "The code could not run.");
     worker.onmessage = ({ data }) => {

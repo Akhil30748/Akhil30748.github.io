@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -40,6 +40,16 @@
     <div class="wrap split">
     <h2>Open source</h2>
     <div>
+      <article class="case" id="proctor">
+        <h3>Proctor: an evaluation lab for AI agents</h3>
+        <p class="muted">Personal project, built with the help of AI coding tools</p>
+        <p>This grew out of my day work in AI evaluation. The idea is that a single pass rate is the wrong unit: "62% correct" cannot tell you whether a model is careless, over-cautious, or confidently making things up, and those need different fixes. Proctor runs models on a fixed set of tasks and grades every attempt into one of ten named outcomes, so the shape of the failures is the result.</p>
+        <p>The tasks are about an invented research station, so no model can answer from memory, and a few facts are set against common knowledge to separate a model that reads from one that recites. Every pass rate carries a Wilson confidence interval, two models are only called different when a paired significance test agrees, and a right answer the model never had evidence for is recorded as a guess, not a pass.</p>
+        <p>When a model grades written answers, Proctor grades the judge too, against answers labelled by hand, and shows its false-pass rate. A response cache and a per-provider daily budget keep whole runs inside free API tiers, and four simulated models let the entire lab, its website and its 118 tests run with no key at all.</p>
+        <div class="figures one"><img src="assets/figures/proctor-bench.png" alt="The Proctor bench: a run's score with its confidence interval, the breakdown of ten outcomes, per-category rates, and a per-task grid" width="1440" height="900" loading="lazy"></div>
+        <p class="tools">Tools: Python, FastAPI, SQLite, pytest, JavaScript</p>
+        <p><a href="https://github.com/Akhil30748/proctor">Code</a></p>
+      </article>
       <article class="case" id="gatehouse">
         <h3>Gatehouse: an authorization server and API gateway</h3>
         <p class="muted">Personal project, built with the help of AI coding tools</p>
@@ -162,8 +172,8 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="sim.js?v=11"></script>
-<script src="nav.js?v=11"></script>
-<script type="module" src="scenes.js?v=11"></script>
+<script src="sim.js?v=12"></script>
+<script src="nav.js?v=12"></script>
+<script type="module" src="scenes.js?v=12"></script>
 </body>
 </html>
