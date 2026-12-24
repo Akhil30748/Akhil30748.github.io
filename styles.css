@@ -554,3 +554,12 @@ h3 { font-weight: 600; letter-spacing: -0.02em; }
 .journey.live .j-chapters li, .journey.live .j-panel, .j-node { backdrop-filter: none; }
 .journey.live canvas { will-change: transform; }
 .journey.live .j-panel { overflow-x: hidden; }
+/* while the 3D scene loads: a small meter where the figure will stand, then the scene fades in */
+.j-load { display: none; }
+.journey.live .j-load { display: grid; grid-template-columns: auto auto; gap: 8px 14px; position: absolute; z-index: 2; right: max(24px, 16%); top: 46%; width: 230px; margin: 0; font: 500 .75rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
+.j-load b { justify-self: end; color: var(--orange); font-weight: 500; font-variant-numeric: tabular-nums; }
+.j-load i { grid-column: 1 / -1; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s linear; box-shadow: 0 0 0 1px var(--line); }
+.journey.live canvas { opacity: 0; transition: opacity .7s ease-out; }
+.journey.live.ready canvas { opacity: 1; }
+.journey.live.ready .j-load { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .journey.live .j-load { right: 50%; transform: translateX(50%); top: 30%; } }

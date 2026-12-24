@@ -303,6 +303,26 @@ function start(humans) {
     return g;
   };
 
+  // ---- 0. the doors. The road begins shut; scrolling opens it onto the university.
+  const leaves = [];
+  {
+    const gx = 13;
+    for (const z of [-3.15, 3.15]) shape(box(0.9, 7.6, 0.9), toon(WHITE), { at: [gx, 3.8, z] });
+    shape(box(1, 1.5, 7.2), toon(WHITE), { at: [gx, 7.35, 0] });
+    for (const z of [-10.7, 10.7]) shape(box(0.5, 5.2, 14.2), toon(WHITE), { at: [gx, 2.6, z] });
+    place(sign("KL UNIVERSITY", { w: 6.2, h: 0.95, sizePx: 84, edge: YELLOW }), gx - 0.52, 7.35, 0).rotation.y = -Math.PI / 2;
+    const glow = place(new THREE.Mesh(new THREE.PlaneGeometry(5.4, 6.4), flat(YELLOW, { transparent: true, opacity: 0.22, side: THREE.DoubleSide })), gx + 0.5, 3.2, 0);
+    glow.rotation.y = -Math.PI / 2;
+    for (const side of [-1, 1]) {
+      const hinge = new THREE.Group();
+      hinge.position.set(gx, 0, side * 2.7); hinge.userData.cx = gx;
+      shape(box(0.2, 6.5, 2.7), toon(INK), { parent: hinge, at: [0, 3.25, -side * 1.35] });
+      for (const y of [1.3, 3.25, 5.2]) shape(box(0.06, 1.5, 2.1), toon(WHITE), { parent: hinge, at: [-0.14, y, -side * 1.35] });
+      shape(box(0.1, 0.9, 0.12), toon(YELLOW), { parent: hinge, at: [-0.2, 3.2, -side * 2.42] });
+      scene.add(hinge); leaves.push({ hinge, side });
+    }
+  }
+
   // ---- 1. the university
   {
     const ux = 31;
@@ -708,18 +728,13 @@ function start(humans) {
     scrollTo({ top: section.offsetTop + span * RAIL[i], behavior: calm ? "auto" : "smooth" });
   }));
 
-  const side = new THREE.Vector3(), front = new THREE.Vector3();
-  // Draw every place once before the visitor gets there. The first time a shape or a material is
-  // drawn the browser has to prepare it, and doing that mid-scroll is what makes a page stutter.
-  for (const stop of STOPS) {
-    for (const o of scene.children) if (o.userData.cx !== undefined) o.visible = Math.abs(o.userData.cx - stop.x) < 58;
-    camera.position.set(stop.x + 2, 3.3, 14.5); camera.lookAt(stop.x + 2, 2.3, 0);
-    if (stop.x > 138) me.dress(PROFESSIONAL);
-    person.position.set(stop.x, 0, 0);
-    renderer.render(scene, camera);
-  }
-  camera.position.set(HUB_X, 3.3, 12.6); camera.lookAt(HUB_X, 2.7, 0); renderer.render(scene, camera);
-  me.dress(STUDENT);
+  const side = new THREE.Vector3(), front = new THREE.Vector3(), behind = new THREE.Vector3();
+  let gateOpened = false, firstShown = false;
+  // Every place is drawn once before the visitor reaches it, because the first time a shape or a
+  // material is drawn the browser has to prepare it, and doing that mid-scroll makes a page stutter.
+  // It is done one place per frame, after the first picture is already on screen.
+  const scout = new THREE.PerspectiveCamera(40, 1.6, 0.1, 220);
+  const toWarm = STOPS.slice(1).map((stop) => stop.x);
 
   // ---- one frame
   function frame(now) {
@@ -727,10 +742,18 @@ function start(humans) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - clock) / 1000 || 0.016);
     clock = now;
+    if (toWarm.length && firstShown) {
+      const wx = toWarm.shift();
+      for (const o of scene.children) if (o.userData.cx !== undefined) o.visible = Math.abs(o.userData.cx - wx) < 58;
+      const was = suited;
+      if ((wx > 138) !== was) me.dress(wx > 138 ? PROFESSIONAL : STUDENT);
+      scout.position.set(wx + 2, 3.3, 14.5); scout.lookAt(wx + 2, 2.3, 0);
+      renderer.render(scene, scout);
+      if ((wx > 138) !== was) me.dress(was ? PROFESSIONAL : STUDENT);
+    }
     shown += (progress - shown) * Math.min(1, dt * 9);
     const x = roadX(shown), t = now / 1000;
     const moving = Math.abs(progress - shown) > 0.0006 && shown < 0.885;
-    const opening = 1 - ease(clamp01(shown / 0.05));          // the first screen: just him
     const inHub = ease(clamp01((shown - 0.86) / 0.06));
     const inClass = ease(near(x, 62, 3.2));
     const onStage = ease(near(x, 94, 4.5));
@@ -738,7 +761,7 @@ function start(humans) {
     const cheer = graduating * (moving ? 0.4 : 1);
 
     // facing: along the road while walking; towards the visitor at the start, on stage, at graduation and at the end
-    const face = Math.max(onStage, inHub, cheer * 0.85, opening * 0.62);
+    const face = Math.max(onStage, inHub, cheer * 0.85);
     const yaw = lerp(Math.PI / 2, 0, face) + inHub * spin;
     person.position.set(x, 0, onStage * -1.2 + inClass * -2.4);
     person.rotation.y = yaw;
@@ -755,7 +778,7 @@ function start(humans) {
     footfall = Math.floor(phase * 2);
     // then the clip is bent into what he is doing here. f is the way he faces; r is his right.
     const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -fz, rz = fx;
-    const wave = Math.max(inHub * (1 - clamp01((shown - 0.95) / 0.03)), opening * 0.9), flick = Math.sin(t * 7) * 0.35;
+    const wave = inHub * (1 - clamp01((shown - 0.95) / 0.03)), flick = Math.sin(t * 7) * 0.35;
     if (inClass > 0.01) seated(me, fx, fz, inClass);
     if (onStage > 0.01) {   // the microphone comes up to his mouth, and the other hand is open to the crowd
       me.aim("RightArm", rx * 0.5 + fx * 0.6, -0.5, rz * 0.5 + fz * 0.6, onStage); me.aim("RightForeArm", -rx * 0.55 + fx * 0.35, 0.9, -rz * 0.55 + fz * 0.35, onStage);
@@ -795,12 +818,20 @@ function start(humans) {
 
     // the camera walks beside him, then comes round to the front
     const narrow = camera.aspect < 1;
-    const aside = (narrow ? 2 : 3.9) * opening;   // on a phone he stands in the middle, above the title
-    side.set(x + 2 - aside, (narrow ? 4.2 : 3.3) - opening * 0.7, (narrow ? 19 : 14.5) - opening * (narrow ? 8 : 6.4));
+    // it starts behind him, looking at the doors; once he is through, it swings round to walk beside him
+    const follow = 1 - ease(clamp01((shown - 0.036) / 0.055));
+    side.set(x + 2, narrow ? 4.2 : 3.3, narrow ? 19 : 14.5);
+    behind.set(x - (narrow ? 10.5 : 7.6), narrow ? 4.6 : 3.3, narrow ? 0 : -3.1);
     front.set(HUB_X, narrow ? 3.6 : 3.3, narrow ? 17.5 : 12.6);
-    camera.position.lerpVectors(side, front, inHub);
+    camera.position.lerpVectors(side, behind, follow).lerp(front, inHub);
     camera.position.y += onStage * 1.2;
-    camera.lookAt(lerp(x + 2 - aside, HUB_X, inHub), lerp(2.3 + onStage * 1.2 - opening * (narrow ? 2.1 : 0.5), narrow ? 2.9 : 2.7, inHub), 0);
+    camera.lookAt(
+      lerp(lerp(x + 2, x + 9, follow), HUB_X, inHub),
+      lerp(lerp(2.3 + onStage * 1.2, narrow ? 0.9 : 2.9, follow), narrow ? 2.9 : 2.7, inHub),
+      follow * (narrow ? 0 : -1.6));   // aimed a little left, so he and the doors sit clear of the title
+    const gate = ease(clamp01((shown - 0.004) / 0.04));
+    for (const leaf of leaves) leaf.hinge.rotation.y = -leaf.side * gate * 1.75;
+    if (gate > 0.02 && !gateOpened) { gateOpened = true; sfx.open(); } else if (gate < 0.01) gateOpened = false;
     sun.position.set(x - 8, 18, 12); sun.target.position.set(x, 0, -2);
     back.position.set(x + 6, 7, -14); back.target.position.set(x, 2, 0);
 
@@ -894,6 +925,7 @@ function start(humans) {
       }
     }
     renderer.render(scene, camera);
+    if (!firstShown) { firstShown = true; section.classList.add("ready"); performance.mark("journey-ready"); }
   }
 
   // draw only while the section is on screen
@@ -947,7 +979,10 @@ if (section && canvas) {
     // The class comes first: it is what gives the canvas a size to be measured.
     if (calm) { plainHub(); return; }
     section.classList.add("live");
-    loadHuman("assets/models/Xbot.glb").then((humans) => { if (!start(humans)) throw new Error("no 3D"); }).catch((err) => {
+    const meter = section.querySelector(".j-load b"), fill = section.querySelector(".j-load i");
+    loadHuman("assets/models/Xbot.glb", (part) => {
+      if (meter) { meter.textContent = Math.round(part * 100) + "%"; fill.style.transform = `scaleX(${part.toFixed(3)})`; }
+    }).then((humans) => { if (!start(humans)) throw new Error("no 3D"); }).catch((err) => {
       console.warn("3D journey unavailable", err);
       section.classList.remove("live");
       plainHub();

@@ -7,8 +7,27 @@ const SIZES = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
 const TYPES = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const clean = (name) => THREE.PropertyBinding.sanitizeNodeName(name || "node");
 
-export async function loadHuman(url) {
-  const file = await (await fetch(url)).arrayBuffer();
+const SIZE = 2930032;   // bytes in the model file, for the progress report when the server does not say
+
+export async function loadHuman(url, onProgress = () => {}) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("model not found");
+  let file;
+  if (response.body && response.body.getReader) {
+    // read it in pieces, so the page can show how far along it is
+    const reader = response.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      onProgress(Math.min(1, got / SIZE));
+    }
+    const whole = new Uint8Array(got);
+    let at = 0;
+    for (const part of parts) { whole.set(part, at); at += part.length; }
+    file = whole.buffer;
+  } else file = await response.arrayBuffer();
   const view = new DataView(file);
   if (view.getUint32(0, true) !== 0x46546c67) throw new Error("not a glb file");
   const jsonLength = view.getUint32(12, true);

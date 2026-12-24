@@ -20,7 +20,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="preload" href="assets/models/Xbot.glb" as="fetch" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="human.js">
+<link rel="modulepreload" href="feel.js">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -41,10 +45,11 @@
       <div class="j-title">
         <p class="j-kicker">Sai Akhil Boddepalli</p>
         <h1>From a college bag to testing <em>AI models.</em></h1>
-        <p class="j-lead">It started with a college bag and a laptop. Scroll to walk the road with me.</p>
+        <p class="j-lead">It started with a college bag and a laptop. Scroll to open the doors.</p>
         <p class="j-actions"><a class="button" href="#now">Skip to my work</a><a class="button plain" href="assets/Sai_Akhil_Boddepalli_Resume.pdf">Resume</a></p>
       </div>
       <p class="j-hint" aria-hidden="true">Scroll<i></i></p>
+      <p class="j-load" aria-hidden="true"><span>Loading the 3D scene</span><b>0%</b><i></i></p>
       <p class="j-hud" aria-hidden="true"><b>01 / 08  University</b><span class="hx">X 000.0</span><span class="hd">000%</span></p>
       <div class="j-bar" aria-hidden="true"><i></i></div>
       <i class="j-corner tl"></i><i class="j-corner tr"></i><i class="j-corner bl"></i><i class="j-corner br"></i>
@@ -390,11 +395,11 @@
 <footer>
   <div class="wrap foot"><span>© 2026 Sai Akhil Boddepalli</span><button id="motion" type="button" hidden>Pause animations</button></div>
 </footer>
-<script src="grader.js?v=19"></script>
-<script src="ai-core.js?v=19"></script>
-<script src="sim.js?v=19"></script>
-<script src="nav.js?v=19"></script>
-<script type="module" src="journey.js?v=19"></script>
-<script type="module" src="scenes.js?v=19"></script>
+<script src="grader.js?v=20"></script>
+<script src="ai-core.js?v=20"></script>
+<script src="sim.js?v=20"></script>
+<script src="nav.js?v=20"></script>
+<script type="module" src="journey.js?v=20"></script>
+<script type="module" src="scenes.js?v=20"></script>
 </body>
 </html>
