@@ -119,7 +119,7 @@ function start(humans) {
     console.warn("3D journey unavailable", err);
     return false;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -181,6 +181,7 @@ function start(humans) {
       if (!traced.has(lineColor)) traced.set(lineColor, new THREE.LineBasicMaterial({ color: lineColor, transparent: true, opacity: 0.8 }));
       mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35), traced.get(lineColor)));
     }
+    if (parent === scene) mesh.userData.cx = at[0];   // remembered, so only what is near him gets drawn
     parent.add(mesh);
     return mesh;
   }
@@ -210,7 +211,7 @@ function start(humans) {
     texture.anisotropy = 8;
     return new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat(0xffffff, { map: texture, transparent: clear }));
   }
-  const place = (mesh, x, y, z, parent = scene) => { mesh.position.set(x, y, z); parent.add(mesh); return mesh; };
+  const place = (mesh, x, y, z, parent = scene) => { mesh.position.set(x, y, z); if (parent === scene) mesh.userData.cx = x; parent.add(mesh); return mesh; };
 
   // ---- the ground is a measured grid, with the road marked on it
   const ground = new THREE.Mesh(box(420, 0.4, 90), flat(JADE)); ground.position.set(140, -0.21, -10); scene.add(ground);
@@ -266,6 +267,7 @@ function start(humans) {
     h.root.position.set(x, 0, z); h.root.rotation.y = turn;
     h.actions.idle.setEffectiveWeight(clip === "idle" ? 1 : 0); h.actions[clip].setEffectiveWeight(1);
     h.mixer.setTime(Math.random() * 3);
+    h.root.userData.cx = x;
     scene.add(h.root);
     cast.push({ h, x, pose, fx: Math.sin(turn), fz: Math.cos(turn) });
     return h;
@@ -282,7 +284,7 @@ function start(humans) {
   /** Someone standing in the background. */
   const stander = (x, z, i = 0, turn = 0, s = 0.9) => {
     const p = makePerson({ top: TOPS[i % 4], light: true });
-    p.root.position.set(x, 0, z); p.root.rotation.y = turn; p.root.scale.setScalar(s * 0.9);
+    p.root.position.set(x, 0, z); p.root.rotation.y = turn; p.root.scale.setScalar(s * 0.9); p.root.userData.cx = x;
     return p;
   };
   const desk = (x, z, w = 3, d = 1.3) => {
@@ -588,7 +590,7 @@ function start(humans) {
   if (standee) {
     try {
       const view = new THREE.WebGLRenderer({ canvas: standee, antialias: true, alpha: true });
-      view.setPixelRatio(Math.min(devicePixelRatio, 2));
+      view.setPixelRatio(Math.min(devicePixelRatio, 1.5));
       view.outputColorSpace = THREE.SRGBColorSpace;
       const room = new THREE.Scene(), lens = new THREE.PerspectiveCamera(30, 0.52, 0.1, 40);
       const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-4, 7, 6);
@@ -630,7 +632,7 @@ function start(humans) {
   const near = (x, centre, width) => clamp01(1 - Math.abs(x - centre) / width);
   const skyNow = new THREE.Color(), skyA = new THREE.Color(), skyB = new THREE.Color(), inkColor = new THREE.Color(INK), paperColor = new THREE.Color(WHITE);
 
-  let gait = 0, footfall = 0, noteAt = 0, litBefore = 0;
+  let gait = 0, footfall = 0, noteAt = 0, litBefore = 0, tick = 0;
   let progress = 0, shown = 0, spin = 0, dragging = false, held = null, lastX = 0, running = false, clock = 0, chapterNow = -1;
   const spinSpeed = 0.12;
   const chapters = [...section.querySelectorAll(".j-chapters li")];
@@ -652,7 +654,7 @@ function start(humans) {
 
   function roadX(p) {
     for (let i = 1; i < STOPS.length; i++) {
-      if (p <= STOPS[i].at) return lerp(STOPS[i - 1].x, STOPS[i].x, ease((p - STOPS[i - 1].at) / (STOPS[i].at - STOPS[i - 1].at)));
+      if (p <= STOPS[i].at) { const k = (p - STOPS[i - 1].at) / (STOPS[i].at - STOPS[i - 1].at); return lerp(STOPS[i - 1].x, STOPS[i].x, k * 0.6 + ease(k) * 0.4); }   // mostly even, slightly slower at each stop
     }
     return HUB_X;
   }
@@ -707,6 +709,17 @@ function start(humans) {
   }));
 
   const side = new THREE.Vector3(), front = new THREE.Vector3();
+  // Draw every place once before the visitor gets there. The first time a shape or a material is
+  // drawn the browser has to prepare it, and doing that mid-scroll is what makes a page stutter.
+  for (const stop of STOPS) {
+    for (const o of scene.children) if (o.userData.cx !== undefined) o.visible = Math.abs(o.userData.cx - stop.x) < 58;
+    camera.position.set(stop.x + 2, 3.3, 14.5); camera.lookAt(stop.x + 2, 2.3, 0);
+    if (stop.x > 138) me.dress(PROFESSIONAL);
+    person.position.set(stop.x, 0, 0);
+    renderer.render(scene, camera);
+  }
+  camera.position.set(HUB_X, 3.3, 12.6); camera.lookAt(HUB_X, 2.7, 0); renderer.render(scene, camera);
+  me.dress(STUDENT);
 
   // ---- one frame
   function frame(now) {
@@ -714,7 +727,7 @@ function start(humans) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - clock) / 1000 || 0.016);
     clock = now;
-    shown += (progress - shown) * Math.min(1, dt * 6);
+    shown += (progress - shown) * Math.min(1, dt * 9);
     const x = roadX(shown), t = now / 1000;
     const moving = Math.abs(progress - shown) > 0.0006 && shown < 0.885;
     const opening = 1 - ease(clamp01(shown / 0.05));          // the first screen: just him
@@ -752,9 +765,12 @@ function start(humans) {
     if (cheer > 0.01) for (const [side, sx] of [["Right", 1], ["Left", -1]]) { me.aim(side + "Arm", rx * 0.45 * sx, 1, rz * 0.45 * sx, cheer); me.aim(side + "ForeArm", rx * 0.15 * sx, 1, rz * 0.15 * sx, cheer); }
     if (near(x, 172, 26) > 0 && inHub < 0.5) me.bones.Neck.rotateY(Math.sin(t * 0.9) * 0.5 * near(x, 172, 26));   // looking for the next board
 
+    // only what is within sight of him is drawn at all: the road is long, and most of it is far away
+    const kids = scene.children;
+    for (let i = 0; i < kids.length; i++) { const cx = kids[i].userData.cx; if (cx !== undefined) kids[i].visible = Math.abs(cx - x) < 58; }
     // everyone else nearby keeps moving too
     for (const one of cast) {
-      if (Math.abs(one.x - x) > 34) continue;
+      if (Math.abs(one.x - x) > 30) continue;
       one.h.mixer.update(dt);
       if (one.pose) one.pose(one.h, t);
     }
@@ -825,14 +841,16 @@ function start(humans) {
     rickshaw.position.x = 208 - ((t * 3.4) % 66);
     labelFrames.forEach((box, i) => { box.visible = Math.sin(t * 1.4 + i * 2.1) > -0.4; });
     const lit = clamp01((x - 224) / 22) * WALL.cols;
-    for (let i = 0; i < WALL.cols; i++) for (let j = 0; j < WALL.rows; j++) {
-      const k = (i * WALL.rows + j) * 3, on = i < lit, fail = (i * 7 + j * 13) % 11 === 0;
-      const flicker = on ? 0.82 + 0.18 * Math.sin(t * 3 + i + j) : 1;
-      wallColors[k] = (on ? (fail ? 1 : 0.96) : 0.24) * flicker;
-      wallColors[k + 1] = (on ? (fail ? 0.77 : 0.94) : 0.22) * flicker;
-      wallColors[k + 2] = (on ? (fail ? 0.2 : 0.9) : 0.19) * flicker;
+    if (Math.abs(x - 248) < 58) {
+      for (let i = 0; i < WALL.cols; i++) for (let j = 0; j < WALL.rows; j++) {
+        const k = (i * WALL.rows + j) * 3, on = i < lit, fail = (i * 7 + j * 13) % 11 === 0;
+        const flicker = on ? 0.82 + 0.18 * Math.sin(t * 3 + i + j) : 1;
+        wallColors[k] = (on ? (fail ? 1 : 0.96) : 0.24) * flicker;
+        wallColors[k + 1] = (on ? (fail ? 0.77 : 0.94) : 0.22) * flicker;
+        wallColors[k + 2] = (on ? (fail ? 0.2 : 0.9) : 0.19) * flicker;
+      }
+      wall.instanceColor.needsUpdate = true;
     }
-    wall.instanceColor.needsUpdate = true;
     if (Math.floor(lit) > litBefore) sfx.data();
     litBefore = Math.floor(lit);
     rings.rotation.y = t * 0.08;
@@ -852,7 +870,7 @@ function start(humans) {
       dots.forEach((dot, i) => { dot.classList.toggle("on", i === chapter); dot.setAttribute("aria-current", i === chapter ? "step" : "false"); });
     }
     const where = "X " + x.toFixed(1).padStart(5, "0"), done = String(Math.round(shown * 100)).padStart(3, "0") + "%";
-    if (hud.x.textContent !== where) hud.x.textContent = where;
+    if ((tick = (tick + 1) % 4) === 0 && hud.x.textContent !== where) hud.x.textContent = where;
     if (hud.done.textContent !== done) { hud.done.textContent = done; hud.bar.style.transform = `scaleX(${shown.toFixed(4)})`; }
     if (onStage > 0.8 && t - noteAt > 0.42) { noteAt = t; sfx.note(Math.floor(t * 2.4) * 3 % 8); }
     title.classList.toggle("away", shown > 0.035);

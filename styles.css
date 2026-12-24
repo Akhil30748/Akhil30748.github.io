@@ -459,7 +459,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 #sound[aria-pressed="true"] { color: var(--orange); border-color: var(--orange); }
 #sound[aria-pressed="true"] i { animation: levels .9s steps(4) infinite; }
 @keyframes levels { 0% { background-size: 2px 40%, 2px 90%, 2px 60%, 2px 30%; } 33% { background-size: 2px 90%, 2px 40%, 2px 100%, 2px 60%; } 66% { background-size: 2px 55%, 2px 100%, 2px 35%, 2px 85%; } 100% { background-size: 2px 40%, 2px 90%, 2px 60%, 2px 30%; } }
-.pointer { position: fixed; z-index: 200; left: -17px; top: -17px; width: 34px; height: 34px; border: 1.5px solid var(--orange); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s, width .2s, height .2s, left .2s, top .2s, background .2s; mix-blend-mode: difference; }
+.pointer { position: fixed; z-index: 200; left: -17px; top: -17px; width: 34px; height: 34px; border: 1.5px solid var(--orange); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s, width .2s, height .2s, left .2s, top .2s, background .2s; will-change: transform; }
 .pointer.in { opacity: .9; }
 .pointer.hot { left: -28px; top: -28px; width: 56px; height: 56px; background: rgb(255 197 51 / .16); }
 .pointer.down { left: -11px; top: -11px; width: 22px; height: 22px; }
@@ -478,10 +478,10 @@ h3 { font-weight: 600; letter-spacing: -0.02em; }
 .roles span { font: 600 clamp(1.5rem, 3.2vw, 2.9rem)/1.1 var(--display); letter-spacing: -0.03em; }
 .journey.live .j-chapters li, .journey.live .j-rail, .journey.live .j-panel, .journey.live .j-tip, .journey.live .j-legend, .j-node {
   --text: #f4ecd8; --muted: #a9c0b3; --black: #0e2a24; --orange: #ffc533; --edge: #4b7768; --on-accent: #0b1f1a;
-  color: var(--text); background: var(--card); border: 1px solid var(--edge); box-shadow: none; backdrop-filter: blur(6px);
+  color: var(--text); background: var(--card); border: 1px solid var(--edge); box-shadow: none; backdrop-filter: none;
 }
 .journey.live .j-chapters li { border-left: 3px solid var(--orange); box-shadow: none; }
-.journey.live .j-chapters li::after, .journey.live .j-panel::after { content: ""; position: absolute; right: -1px; top: -1px; width: 22px; height: 22px; border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); pointer-events: none; }
+.journey.live .j-chapters li::after, .journey.live .j-panel::after { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); pointer-events: none; }
 .journey.live .j-rail, .journey.live .j-panel, .journey.live .j-legend { box-shadow: none; }
 .journey.live .j-panel { border-top: 3px solid var(--orange); }
 .journey.live .j-legend { border-color: var(--line); }
@@ -550,3 +550,7 @@ h3 { font-weight: 600; letter-spacing: -0.02em; }
 .facts b { display: block; font: 600 2.25rem/1 var(--display); letter-spacing: -0.04em; color: var(--orange); font-variant-numeric: tabular-nums; }
 .facts span { display: block; margin-top: 8px; font-size: .9375rem; line-height: 1.35; color: var(--muted); }
 @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about figure::before { inset: 10px -8px -10px 10px; } }
+/* blur behind a panel has to be recomputed on every frame of the 3D scene under it, so there is none */
+.journey.live .j-chapters li, .journey.live .j-panel, .j-node { backdrop-filter: none; }
+.journey.live canvas { will-change: transform; }
+.journey.live .j-panel { overflow-x: hidden; }
